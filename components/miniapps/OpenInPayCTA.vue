@@ -16,6 +16,8 @@ const { t, locale, defaultLocale } = useI18n()
 const localizedDeeplink = computed(() => locale.value === defaultLocale ? props.deeplink : `/${locale.value}${props.deeplink}`)
 const theme = computed(() => props.type ? themeForType(props.type) : undefined)
 
+let stopIosStoreFallback: (() => void) | undefined
+
 // Same-origin Universal Links / App Links are blocked by Safari and Chrome.
 // Re-dispatch via platform-specific schemes that bypass the block.
 function onOpenInApp(e: MouseEvent) {
@@ -28,8 +30,10 @@ function onOpenInApp(e: MouseEvent) {
     window.location.href = buildAndroidIntentUrl(props.deeplink)
     return
   }
-  openIosCustomSchemeWithStoreFallback(props.fallbackUrl)
+  stopIosStoreFallback = openIosCustomSchemeWithStoreFallback(props.fallbackUrl)
 }
+
+onBeforeUnmount(() => stopIosStoreFallback?.())
 
 const btnBase = 'inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl font-black no-underline text-base focus-ring'
 const primary = `${btnBase} bg-[var(--brand-navy)] text-white shadow-[var(--button-shadow)]`
