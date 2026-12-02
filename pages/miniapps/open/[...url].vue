@@ -78,12 +78,21 @@ const requestUrl = useRequestURL()
 const { url: siteUrl } = useSiteConfig()
 const origin = import.meta.prerender ? siteUrl.replace(/\/$/, '') : requestUrl.origin
 const openPath = requestUrl.pathname.replace(new RegExp(`^/${locale.value}(?=/)`, 'i'), '').replace(/^\/miniapps\/open\//i, '/miniapps/open/')
-const deeplinkPath = `${openPath}${requestUrl.search}`
-const fullUrl = `${parsed.full}${requestUrl.search}`
-const appArgument = computed(() => `${origin}${deeplinkPath}`)
+const appArgument = `${origin}${openPath}${requestUrl.search}`
+// Workers Assets serve a prerendered page for any query, and the hash never
+// reaches the server. Vue hydration keeps a mismatched server href, so start
+// from the server's value and switch to the URL the visitor opened after mount.
+const linkSuffix = useState('open-link-suffix', () => requestUrl.search)
+const { $landingUrl, isHydrating } = useNuxtApp()
+onMounted(() => {
+  const { search, hash } = isHydrating ? $landingUrl : location
+  linkSuffix.value = `${search}${hash}`
+})
+const deeplinkPath = computed(() => `${openPath}${linkSuffix.value}`)
+const fullUrl = computed(() => `${parsed.full}${linkSuffix.value}`)
 useHead({
   meta: [
-    { name: 'apple-itunes-app', content: () => `app-id=${IOS_APP_ID}, app-argument=${appArgument.value}` },
+    { name: 'apple-itunes-app', content: () => `app-id=${IOS_APP_ID}, app-argument=${appArgument}` },
   ],
 })
 

@@ -28,16 +28,22 @@ const sharedLinks: [string, string][] = [
   ['/miniapps/open/user.github.io/app/', 'https://user.github.io/app/'],
   ['/miniapps/open/app.uniswap.org/a//b', 'https://app.uniswap.org/a//b'],
   ['/MiniApps/Open/app.uniswap.org/swap', 'https://app.uniswap.org/swap'],
+  ['/miniapps/open/app.uniswap.org?ref=x', 'https://app.uniswap.org/?ref=x'],
+  ['/miniapps/open/evm-mini-wallet.vercel.app/#/swap', 'https://evm-mini-wallet.vercel.app/#/swap'],
+  ['/miniapps/open/app.uniswap.org/swap?ref=x#/pool', 'https://app.uniswap.org/swap?ref=x#/pool'],
+  ['/miniapps/open/app.uniswap.org?flag#top', 'https://app.uniswap.org/?flag#top'],
+  ['/de/miniapps/open/evm-mini-wallet.vercel.app/?ref=x#/swap', 'https://evm-mini-wallet.vercel.app/?ref=x#/swap'],
+  ['/miniapps/open/app.uniswap.org/a;b?c=1;d=2#/pool?name=a%26b;e', 'https://app.uniswap.org/a;b?c=1;d=2#/pool?name=a%26b;e'],
 ]
 
 for (const [sharedLink, miniAppUrl] of sharedLinks) {
-  const { pathname, search } = new URL(sharedLink, 'https://nimpay.app')
-  const openPath = pathname.replace(/^\/es(?=\/)/, '').replace(/^\/miniapps\/open\//i, '/miniapps/open/')
-  assert.equal(appMiniAppUrl(`https://nimpay.app${openPath}${search}`), miniAppUrl, sharedLink)
+  const { pathname, search, hash } = new URL(sharedLink, 'https://nimpay.app')
+  const openPath = pathname.replace(/^\/[a-z]{2}(?=\/)/, '').replace(/^\/miniapps\/open\//i, '/miniapps/open/')
+  assert.equal(appMiniAppUrl(`https://nimpay.app${openPath}${search}${hash}`), miniAppUrl, sharedLink)
 
-  const deeplinkPath = `${openPath}${search}`
+  const deeplinkPath = `${openPath}${search}${hash}`
   const routeParams = openPath.slice('/miniapps/open/'.length).split('/').map(decodeURIComponent)
-  const fullUrl = `${parseOpenPath(routeParams)?.full}${search}`
+  const fullUrl = `${parseOpenPath(routeParams)?.full}${search}${hash}`
 
   assert.equal(appMiniAppUrl(intentData(buildAndroidIntentUrl(deeplinkPath, 'nimpay.app'))), miniAppUrl, `android ${sharedLink}`)
   assert.equal(appMiniAppUrl(buildIosCustomSchemeUrl(fullUrl)), miniAppUrl, `ios ${sharedLink}`)
