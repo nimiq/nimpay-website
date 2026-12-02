@@ -87,6 +87,15 @@ try {
     p.tick(IOS_STORE_FALLBACK_MS)
     assert.equal(p.page.href, APP_STORE_URL, 'focused time after the alert is dismissed should count')
   }
+
+  {
+    const p = setupPage()
+    const stopFallback = openIosCustomSchemeWithStoreFallback('https://example.com')
+    p.tick(2000)
+    stopFallback()
+    p.tick(20_000)
+    assert.notEqual(p.page.href, APP_STORE_URL, 'a stopped fallback should not open the App Store')
+  }
 }
 finally {
   Date.now = realDateNow

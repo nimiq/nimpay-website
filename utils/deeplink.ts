@@ -39,7 +39,7 @@ export function buildIosCustomSchemeUrl(targetMiniAppUrl: string): string {
 // the page remains visible and cancel permanently once the app backgrounds it.
 // Safari's "Open in …?" prompt blurs the page without hiding it, so only time
 // with focus counts towards the fallback.
-export function openIosCustomSchemeWithStoreFallback(targetMiniAppUrl: string): void {
+export function openIosCustomSchemeWithStoreFallback(targetMiniAppUrl: string): () => void {
   let focusedMs = 0
   let lastTickAt = Date.now()
   const abortFallbackListeners = new AbortController()
@@ -68,6 +68,7 @@ export function openIosCustomSchemeWithStoreFallback(targetMiniAppUrl: string): 
   }, { signal: abortFallbackListeners.signal })
   window.addEventListener('pagehide', stopFallback, { once: true, signal: abortFallbackListeners.signal })
   window.location.href = buildIosCustomSchemeUrl(targetMiniAppUrl)
+  return stopFallback
 }
 
 export function detectMobilePlatform(): 'ios' | 'android' | null {
