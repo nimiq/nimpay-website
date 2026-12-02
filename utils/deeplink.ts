@@ -18,12 +18,9 @@ export const IOS_STORE_FALLBACK_MS = 5000
  */
 export function buildAndroidIntentUrl(openPath: string, host?: string): string {
   const resolvedHost = host ?? (typeof window !== 'undefined' ? window.location.host : 'nimpay.app')
-  // The intent URI uses `;` as a parameter separator and `#` to start the Intent
-  // section, so any raw `;`/`#` in the embedded path/query would corrupt parsing.
-  const path = openPath
-    .replace(/;/g, '%3B')
-    .replace(/#/g, '%23')
-  return `intent://${resolvedHost}${path}#Intent;scheme=https;package=${APP_PACKAGE_NAME};S.browser_fallback_url=${encodeURIComponent(PLAY_STORE_URL)};end`
+  // Intent.parseUri takes the data up to the last `#` and parses `;` separators
+  // only after `#Intent;`, so the embedded link keeps its own `;` and fragment.
+  return `intent://${resolvedHost}${openPath}#Intent;scheme=https;package=${APP_PACKAGE_NAME};S.browser_fallback_url=${encodeURIComponent(PLAY_STORE_URL)};end`
 }
 
 /**
