@@ -96,6 +96,18 @@ try {
     p.tick(20_000)
     assert.notEqual(p.page.href, APP_STORE_URL, 'a stopped fallback should not open the App Store')
   }
+
+  {
+    const p = setupPage()
+    const stopFirstFallback = openIosCustomSchemeWithStoreFallback('https://example.com')
+    p.tick(3000)
+    openIosCustomSchemeWithStoreFallback('https://example.com')
+    p.tick(IOS_STORE_FALLBACK_MS - 1000)
+    assert.notEqual(p.page.href, APP_STORE_URL, 'a new fallback should stop the previous one')
+    stopFirstFallback()
+    p.tick(1000)
+    assert.equal(p.page.href, APP_STORE_URL, 'stopping a replaced fallback should leave the new one running')
+  }
 }
 finally {
   Date.now = realDateNow

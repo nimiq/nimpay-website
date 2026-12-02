@@ -35,11 +35,14 @@ export function buildIosCustomSchemeUrl(targetMiniAppUrl: string): string {
   return `nimiqpay://miniapp?url=${encodeURIComponent(targetMiniAppUrl)}`
 }
 
+let stopActiveIosStoreFallback: (() => void) | undefined
+
 // iOS custom schemes fail silently when the app is not installed. Poll while
 // the page remains visible and cancel permanently once the app backgrounds it.
 // Safari's "Open in …?" prompt blurs the page without hiding it, so only time
 // with focus counts towards the fallback.
 export function openIosCustomSchemeWithStoreFallback(targetMiniAppUrl: string): () => void {
+  stopActiveIosStoreFallback?.()
   let focusedMs = 0
   let lastTickAt = Date.now()
   const abortFallbackListeners = new AbortController()
@@ -62,6 +65,7 @@ export function openIosCustomSchemeWithStoreFallback(targetMiniAppUrl: string): 
     window.clearInterval(fallbackInterval)
     abortFallbackListeners.abort()
   }
+  stopActiveIosStoreFallback = stopFallback
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stopFallback()

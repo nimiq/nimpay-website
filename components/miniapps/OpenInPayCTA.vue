@@ -30,7 +30,6 @@ function onOpenInApp(e: MouseEvent) {
     window.location.href = buildAndroidIntentUrl(props.deeplink)
     return
   }
-  stopIosStoreFallback?.()
   stopIosStoreFallback = openIosCustomSchemeWithStoreFallback(props.fallbackUrl)
 }
 
