@@ -1,7 +1,6 @@
 import type { Ref } from 'vue'
 import type { LocationQueryRaw } from 'vue-router'
-import type { MiniApp } from '~~/server/utils/miniapps'
-import type { MiniAppFilters } from '~/utils/miniApps'
+import type { FilterableMiniApp, MiniAppFilters } from '~/utils/miniApps'
 import { isMiniAppCategory, isMiniAppType, matchesMiniAppFilters } from '~/utils/miniApps'
 
 export type TypeFilter = MiniAppFilters['type']
@@ -14,7 +13,7 @@ function firstParam(value: unknown): string | undefined {
   return typeof v === 'string' ? v : undefined
 }
 
-export function useMiniAppFilter(apps: Ref<MiniApp[]>) {
+export function useMiniAppFilter<T extends FilterableMiniApp>(apps: Ref<T[]>) {
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()

@@ -352,5 +352,16 @@
       "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
       "oauthError": "La connexion GitHub n'a pas abouti. Veuillez réessayer."
     }
+  },
+  "competition": {
+    "title": "Concours de mini-apps",
+    "cycle": "Cycle {number}",
+    "winners": "Lauréats",
+    "entries": "Autres participations",
+    "unavailable": "Le catalogue du concours est indisponible.",
+    "launchUnavailable": "Lien de lancement indisponible.",
+    "screenshots": "Captures d'écran",
+    "screenshot": "Capture {number} de {name}",
+    "demo": "Voir la démo"
   }
 }

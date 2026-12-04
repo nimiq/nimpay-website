@@ -352,5 +352,16 @@
       "sessionExpired": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
       "oauthError": "No se pudo completar el inicio de sesión con GitHub. Inténtalo de nuevo."
     }
+  },
+  "competition": {
+    "title": "Competición de mini apps",
+    "cycle": "Ciclo {number}",
+    "winners": "Ganadores",
+    "entries": "Otras propuestas",
+    "unavailable": "El catálogo de la competición no está disponible.",
+    "launchUnavailable": "Enlace de inicio no disponible.",
+    "screenshots": "Capturas de pantalla",
+    "screenshot": "Captura {number} de {name}",
+    "demo": "Ver demostración"
   }
 }
