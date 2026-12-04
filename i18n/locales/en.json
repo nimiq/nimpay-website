@@ -352,5 +352,16 @@
       "sessionExpired": "Your session expired. Please sign in again.",
       "oauthError": "GitHub sign-in didn't complete. Please try again."
     }
+  },
+  "competition": {
+    "title": "Mini Apps Competition",
+    "cycle": "Cycle {number}",
+    "winners": "Winners",
+    "entries": "Other submissions",
+    "unavailable": "Competition catalog unavailable.",
+    "launchUnavailable": "Launch link unavailable.",
+    "screenshots": "Screenshots",
+    "screenshot": "{name} screenshot {number}",
+    "demo": "Watch demo"
   }
 }

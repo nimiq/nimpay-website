@@ -352,5 +352,16 @@
       "sessionExpired": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
       "oauthError": "Die GitHub-Anmeldung wurde nicht abgeschlossen. Bitte versuche es erneut."
     }
+  },
+  "competition": {
+    "title": "Mini-App-Wettbewerb",
+    "cycle": "Runde {number}",
+    "winners": "Gewinner",
+    "entries": "Weitere Einreichungen",
+    "unavailable": "Der Wettbewerbskatalog ist nicht verfügbar.",
+    "launchUnavailable": "Startlink nicht verfügbar.",
+    "screenshots": "Screenshots",
+    "screenshot": "{name}, Screenshot {number}",
+    "demo": "Demo ansehen"
   }
 }

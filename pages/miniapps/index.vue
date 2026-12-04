@@ -1,11 +1,14 @@
 <script setup lang="ts">
+import type { CompetitionIndex } from '~/utils/competitionCatalog'
 import { featuredFirst } from '~/composables/useMiniApps'
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 const { data: apps, status } = await useMiniApps()
+const { data: competition } = useFetch<CompetitionIndex>('/api/miniapps/catalog', { server: false, lazy: true })
 
 const featured = computed(() => apps.value.filter(a => a.featured))
-const sorted = computed(() => featuredFirst(apps.value))
+const sorted = computed(() => featuredFirst([...apps.value, ...(competition.value?.apps ?? [])]))
 
 const { search, type, category, filtered, isFiltering, clear } = useMiniAppFilter(sorted)
 const isPending = computed(() => status.value === 'pending')
@@ -41,7 +44,7 @@ defineOgImage('SiteCard', {
         </div>
         <div class="text-left lg:text-right">
           <p class="m-0 text-base font-black text-[var(--text-primary)]">
-            {{ t('home.available', { count: apps.length }) }}
+            {{ t('home.available', { count: sorted.length }) }}
           </p>
           <p class="m-0 text-xs text-tertiary">
             {{ t('home.updated') }}
@@ -75,11 +78,19 @@ defineOgImage('SiteCard', {
 
     <MiniAppFeaturedStrip v-else-if="featured.length && !(isFiltering && filtered.length === 0)" :apps="featured" />
 
+    <NuxtLink
+      v-if="competition?.cycles.length"
+      :to="localePath('/miniapps/competition')"
+      class="self-start rounded-full border border-[var(--border-default)] px-5 py-3 text-sm font-bold text-inherit no-underline focus-ring"
+    >
+      {{ t('competition.title') }}
+    </NuxtLink>
+
     <MiniAppFilter
       v-model:search="search"
       v-model:type="type"
       v-model:category="category"
-      :total="apps.length"
+      :total="sorted.length"
       :visible="filtered.length"
       :is-filtering="isFiltering"
     />
