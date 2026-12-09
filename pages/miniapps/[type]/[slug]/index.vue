@@ -49,6 +49,7 @@ defineOgImage('OgMiniApp', {
 <template>
   <div v-if="app" class="flex flex-col gap-12">
     <MiniAppDetail :app="app" />
+    <MiniAppListingMedia v-if="app.media" :name="app.name" :media="app.media" />
     <CompetitionMiniAppMedia v-if="competition?.app" :submissions="competition.app.submissions" />
   </div>
 </template>

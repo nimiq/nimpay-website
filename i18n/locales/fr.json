@@ -287,6 +287,16 @@
     "aboutPay": "À propos de Nimiq Pay"
   },
   "submit": {
+    "media": {
+      "description": "Description complète (facultative)",
+      "cover": "Couverture verticale",
+      "wide": "Couverture horizontale",
+      "screenshots": "Captures d'écran",
+      "format": "PNG, JPEG ou WebP, {width} × {height} px, 1 Mo maximum par fichier.",
+      "upTo": "Jusqu'à {count} captures.",
+      "count": "Choisis jusqu'à {count} fichiers.",
+      "invalid": "Vérifie le format, les dimensions et la taille du fichier."
+    },
     "title": "Soumettez votre Mini App",
     "body": "Ajoutez votre app au catalogue de mini apps de Nimiq Pay. Nous ouvrirons une pull request dans nimiq/awesome pour qu'un mainteneur l'examine.",
     "backToApps": "Retour aux mini apps",

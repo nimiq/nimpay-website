@@ -1,5 +1,6 @@
 import type { MiniApp } from '../utils/miniapps'
 import { z } from 'zod'
+import { MAX_IMAGE_BYTES, MAX_MEDIA_DESCRIPTION, MAX_SCREENSHOTS } from '~~/shared/miniAppMedia'
 import {
   generateSlug,
   MAX_DESCRIPTION_LENGTH,
@@ -15,12 +16,15 @@ import {
   getInstallationToken,
   putFile,
 } from '../utils/github-app'
+import { prepareMiniAppMedia, readMiniAppSubmissionBody } from '../utils/submit-media'
 import { sanitizeSvg } from '../utils/svg'
 
 const MINI_APPS_PATH = 'src/data/nimiq-mini-apps.json'
 const ASSETS_DIR = 'src/data/assets/mini-apps'
 
 const httpsUrl = z.string().trim().url().startsWith('https://', 'Must be an https:// URL')
+
+const encodedImage = z.string().min(1).max(4 * Math.ceil(MAX_IMAGE_BYTES / 3))
 
 const submitSchema = z.object({
   name: z.string().trim().min(1).max(80),
@@ -30,6 +34,12 @@ const submitSchema = z.object({
   description: z.string().trim().min(1).max(MAX_DESCRIPTION_LENGTH),
   source: httpsUrl.optional(),
   logoSvg: z.string().optional(),
+  media: z.object({
+    description: z.string().trim().max(MAX_MEDIA_DESCRIPTION).optional(),
+    cover: encodedImage.optional(),
+    wide: encodedImage.optional(),
+    screenshots: z.array(encodedImage).max(MAX_SCREENSHOTS).optional(),
+  }).optional(),
   confirmation: z.literal(true),
   turnstileToken: z.string().min(1),
   company: z.string().optional(), // honeypot
@@ -54,11 +64,15 @@ function buildPrBody(entry: MiniAppEntry): string {
     `- **Category**: ${entry.category}`,
     `- **Description**: ${entry.description}`,
     `- **Logo**: ${entry.logo || 'Not provided'}`,
+    ...(entry.media?.description ? ['- **Full description**: Included'] : []),
+    ...(entry.media?.cover ? [`- **Portrait cover**: ${entry.media.cover}`] : []),
+    ...(entry.media?.wide ? [`- **Wide cover**: ${entry.media.wide}`] : []),
+    ...(entry.media?.screenshots?.length ? [`- **Screenshots**: ${entry.media.screenshots.length}`] : []),
     `- **Source Code**: ${entry.source ?? 'N/A'}`,
     `- **Developer**: ${entry.developer ?? 'N/A'}`,
     '',
     '---',
-    '_Submitted via the [Nimiq Pay mini app submission form](https://nimpay.app/miniapps/submit); the submitter confirmed the app is functional. CI validates formatting, alphabetical order, and the logo convention._',
+    '_Submitted via the [Nimiq Pay mini app submission form](https://nimpay.app/miniapps/submit); the submitter confirmed the app is functional. CI validates the entry and its assets._',
   ].join('\n')
 }
 
@@ -69,7 +83,16 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 403, statusMessage: 'Request rejected' })
   }
 
-  const body = await readBody(event)
+  const stream = getRequestWebStream(event)
+  if (!stream) {
+    throw createError({ statusCode: 400, statusMessage: 'Invalid submission' })
+  }
+
+  const body = await readMiniAppSubmissionBody(stream).catch((error: unknown) => {
+    if (error instanceof RangeError)
+      throw createError({ statusCode: 413, statusMessage: 'Submission exceeds the maximum upload size' })
+    throw createError({ statusCode: 400, statusMessage: 'Invalid submission' })
+  })
   const parsed = submitSchema.safeParse(body)
   if (!parsed.success) {
     throw createError({ statusCode: 400, statusMessage: 'Invalid submission' })
@@ -111,6 +134,15 @@ export default defineEventHandler(async (event) => {
     logo = { svg, fileName: `${developerSlug}-${slug}.svg` }
   }
 
+  const { files, media } = (() => {
+    try {
+      return prepareMiniAppMedia(`${data.type}-${slug}`, data.media ?? {})
+    }
+    catch (error) {
+      throw createError({ statusCode: 400, statusMessage: error instanceof Error ? error.message : 'Invalid media' })
+    }
+  })()
+
   const entry: MiniAppEntry = {
     name: data.name.trim(),
     url: data.url.trim(),
@@ -121,6 +153,7 @@ export default defineEventHandler(async (event) => {
     source: data.source?.trim() || null,
     developer,
     featured: false,
+    ...(media && { media }),
   }
 
   let token: string
@@ -181,6 +214,16 @@ export default defineEventHandler(async (event) => {
       })
     }
 
+    for (const file of files) {
+      await putFile(token, repo, {
+        path: `src/data/${file.path.slice(2)}`,
+        content: file.content,
+        message: `feat: add ${entry.name} media`,
+        branch,
+        author,
+      })
+    }
+
     pr = await createPullRequest(token, repo, {
       title: `Add mini app: ${entry.name}`,
       head: branch,
@@ -190,7 +233,7 @@ export default defineEventHandler(async (event) => {
   }
   catch (err) {
     // Re-throw the duplicate 409 as-is; wrap GitHub failures and clean up the branch.
-    if (err && typeof err === 'object' && (err as { statusCode?: number }).statusCode === 409) {
+    if (!branch && err && typeof err === 'object' && (err as { statusCode?: number }).statusCode === 409) {
       throw err
     }
     console.error('[submit] failed to open pull request', err)

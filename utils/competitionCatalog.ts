@@ -39,6 +39,12 @@ const app = z.object({
   source: webUrl.nullable(),
   developer: z.string().nullable(),
   availability: z.enum(['listed', 'reachable', 'unavailable', 'unconfirmed']),
+  media: z.object({
+    description: z.string().optional(),
+    cover: mediaUrl.optional(),
+    wide: mediaUrl.optional(),
+    screenshots: z.array(mediaUrl).optional(),
+  }).optional(),
   submissions: z.array(submission),
 }).refine(app => app.availability !== 'reachable' || mediaUrl.safeParse(app.url).success)
 

@@ -1,3 +1,4 @@
+import type { MiniAppMedia } from '~~/shared/miniAppMedia'
 import type { MiniAppCategory, MiniAppType } from '../../utils/miniApps'
 import { hostOf, normalizeHost } from '../../utils/deeplink'
 import { isMiniAppCategory, MINI_APP_TYPES } from '../../utils/miniApps'
@@ -16,6 +17,7 @@ export interface MiniApp {
   developer: string | null
   featured: boolean
   slug: string
+  media?: MiniAppMedia
 }
 
 export type MiniAppsData = Record<MiniAppType, MiniApp[]>

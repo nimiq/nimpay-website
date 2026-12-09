@@ -150,7 +150,7 @@ export async function getFile(token: string, { owner, repo }: RepoRef, path: str
 
 export interface PutFileInput {
   path: string
-  content: string
+  content: string | Uint8Array
   message: string
   branch: string
   /** Blob sha of the file being replaced; omit when creating a new file. */
@@ -166,7 +166,7 @@ export async function putFile(token: string, { owner, repo }: RepoRef, input: Pu
     headers: ghHeaders(token),
     body: {
       message: input.message,
-      content: Buffer.from(input.content, 'utf8').toString('base64'),
+      content: (typeof input.content === 'string' ? Buffer.from(input.content, 'utf8') : Buffer.from(input.content)).toString('base64'),
       branch: input.branch,
       ...(input.sha ? { sha: input.sha } : {}),
       ...(input.author ? { author: input.author, committer: input.author } : {}),

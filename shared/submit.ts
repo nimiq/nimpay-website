@@ -1,4 +1,5 @@
 import type { MiniAppCategory, MiniAppType } from '../utils/miniApps'
+import type { MiniAppMedia } from './miniAppMedia'
 import { MINI_APP_CATEGORIES, MINI_APP_TYPES } from '../utils/miniApps'
 
 // Re-export the shared mini-app taxonomy so submit code has one import surface.
@@ -33,6 +34,7 @@ export interface SubmitPayload {
   source?: string
   /** Raw SVG markup of the app logo. Optional. */
   logoSvg?: string
+  media?: MiniAppMedia
   confirmation: true
   turnstileToken: string
   /** Honeypot — real users leave this empty. */
