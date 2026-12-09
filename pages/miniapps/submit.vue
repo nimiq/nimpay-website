@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { MiniAppMedia } from '~~/shared/miniAppMedia'
 import type { MiniAppCategory, MiniAppType, SubmitPayload } from '~~/shared/submit'
 import { MAX_DESCRIPTION_LENGTH, MAX_LOGO_BYTES, MINI_APP_CATEGORIES, SUBMIT_CONFIRMATION } from '~~/shared/submit'
 
@@ -32,6 +33,8 @@ const form = reactive({
 
 const logo = ref<{ svg: string, name: string, preview: string } | null>(null)
 const logoError = ref('')
+const media = shallowRef<MiniAppMedia>({})
+const mediaPending = shallowRef(false)
 
 const turnstileToken = ref('')
 const status = ref<'idle' | 'submitting' | 'error' | 'success'>('idle')
@@ -55,6 +58,7 @@ const canSubmit = computed(() => Boolean(
   && !descriptionOver.value
   && form.confirmation
   && turnstileToken.value
+  && !mediaPending.value
   && status.value !== 'submitting',
 ))
 
@@ -106,6 +110,7 @@ async function onSubmit() {
     description: form.description.trim(),
     source: form.source.trim() || undefined,
     logoSvg: logo.value?.svg || undefined,
+    media: media.value,
     confirmation: true,
     turnstileToken: turnstileToken.value,
     company: form.company,
@@ -344,6 +349,14 @@ const labelClass = 'text-[13px] font-extrabold text-[var(--text-primary)]'
               <p v-if="logoError" role="alert" class="m-0 text-sm text-[var(--colors-red,#d94432)]">
                 {{ logoError }}
               </p>
+
+              <MiniAppSubmitMedia
+                v-model="media"
+                v-model:pending="mediaPending"
+                :field-class="field"
+                :label-class="labelClass"
+                :disabled="status === 'submitting'"
+              />
             </div>
 
             <!-- Honeypot: hidden from users, catches bots -->

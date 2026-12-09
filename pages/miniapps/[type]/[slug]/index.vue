@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { CompetitionCatalogApp } from '~/utils/competitionCatalog'
 import { findMiniApp, isMiniAppType } from '~~/server/utils/miniapps'
 
 const route = useRoute()
@@ -12,6 +13,11 @@ if (!isMiniAppType(typeParam)) {
 }
 
 const app = computed(() => findMiniApp(apps.value, typeParam, slugParam))
+const { data: competition } = useFetch<{ app: CompetitionCatalogApp | null }>('/api/miniapps/catalog', {
+  query: { id: `${typeParam}/${slugParam}` },
+  server: false,
+  lazy: true,
+})
 
 if (!app.value) {
   throw createError({ statusCode: 404, statusMessage: 'Mini app not found', fatal: true })
@@ -41,5 +47,9 @@ defineOgImage('OgMiniApp', {
 </script>
 
 <template>
-  <MiniAppDetail v-if="app" :app="app" />
+  <div v-if="app" class="flex flex-col gap-12">
+    <MiniAppDetail :app="app" />
+    <MiniAppListingMedia v-if="app.media" :name="app.name" :media="app.media" />
+    <CompetitionMiniAppMedia v-if="competition?.app" :submissions="competition.app.submissions" />
+  </div>
 </template>

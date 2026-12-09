@@ -287,6 +287,16 @@
     "aboutPay": "Sobre o Nimiq Pay"
   },
   "submit": {
+    "media": {
+      "description": "Descrição completa (opcional)",
+      "cover": "Capa vertical",
+      "wide": "Capa horizontal",
+      "screenshots": "Capturas de ecrã",
+      "format": "PNG, JPEG ou WebP, {width} × {height} px, até 1 MB por ficheiro.",
+      "upTo": "Até {count} capturas.",
+      "count": "Escolhe até {count} ficheiros.",
+      "invalid": "Verifica o formato, as dimensões e o tamanho do ficheiro."
+    },
     "title": "Submete a tua Mini App",
     "body": "Adiciona a tua app ao catálogo de mini apps do Nimiq Pay. Abriremos um pull request no nimiq/awesome para revisão.",
     "backToApps": "Voltar às mini apps",
@@ -352,5 +362,16 @@
       "sessionExpired": "A tua sessão expirou. Inicia sessão novamente.",
       "oauthError": "O início de sessão com o GitHub não foi concluído. Tenta novamente."
     }
+  },
+  "competition": {
+    "title": "Competição de mini apps",
+    "cycle": "Ciclo {number}",
+    "winners": "Vencedores",
+    "entries": "Outras participações",
+    "unavailable": "O catálogo da competição está indisponível.",
+    "launchUnavailable": "Ligação indisponível.",
+    "screenshots": "Capturas de ecrã",
+    "screenshot": "Captura {number} de {name}",
+    "demo": "Ver demonstração"
   }
 }

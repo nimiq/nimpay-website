@@ -45,6 +45,7 @@ export default defineNuxtConfig({
     submitRepoOwner: 'nimiq',
     submitRepoName: 'awesome',
     submitRepoBranch: 'main',
+    miniAppCatalogUrl: 'https://raw.githubusercontent.com/nimiq/awesome/main/src/data/dist/nimiq-mini-app-catalog.json',
   },
   eslint: {
     config: {
@@ -110,6 +111,11 @@ export default defineNuxtConfig({
     '/miniapps/*/*/report': { prerender: false },
     // Submit form is runtime too (Turnstile + POST that opens a PR).
     '/miniapps/submit': { prerender: false },
+    '/miniapps/competition': { prerender: false },
+    '/miniapps/competition/**': { prerender: false },
+    ...Object.fromEntries(NON_DEFAULT_LOCALES.flatMap(locale => ['competition', 'competition/**'].map(path => [
+      `/${locale}/miniapps/${path}`, { prerender: false },
+    ]))),
     ...Object.fromEntries(NON_DEFAULT_LOCALES.map(locale => [
       `/${locale}/miniapps/submit`,
       { prerender: false },
