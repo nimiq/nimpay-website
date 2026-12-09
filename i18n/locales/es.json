@@ -366,8 +366,7 @@
   "competition": {
     "title": "Competición de mini apps",
     "cycle": "Ciclo {number}",
-    "winners": "Ganadores",
-    "entries": "Otras propuestas",
+    "allCycles": "Todos los ciclos",
     "unavailable": "El catálogo de la competición no está disponible.",
     "launchUnavailable": "Enlace de inicio no disponible.",
     "screenshots": "Capturas de pantalla",

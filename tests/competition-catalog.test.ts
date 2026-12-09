@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { competitionIndex, findCompetitionApp } from '../utils/competitionCatalog.ts'
+import { mergeDirectoryApps } from '../utils/miniAppDirectory.ts'
 
 const availability = ['listed', 'reachable', 'unavailable', 'unconfirmed'] as const
 const apps = availability.map((status, index) => ({
@@ -24,7 +25,7 @@ const apps = availability.map((status, index) => ({
     tagline: '',
     description: 'Full description',
     category: 'Games',
-    icon: null,
+    icon: index === 2 ? 'https://app.example/submission-icon.png' : null,
     thumbnail: null,
     screenshots: [],
     source: null,
@@ -34,11 +35,26 @@ const apps = availability.map((status, index) => ({
   }],
 }))
 
-test('adds only reachable competition apps to discovery and retains unavailable winners in the archive', () => {
+test('merges competition apps once per canonical ID and retains archived submissions for cycle browsing', () => {
   const index = competitionIndex(apps)
-  assert.deepEqual(index.apps.map(app => app.id), ['competition/cycle2/builder1'])
-  assert.deepEqual(index.cycles[0]?.entries.map(entry => entry.name), ['App 2', 'App 0', 'App 1', 'App 3'])
-  assert.equal(index.cycles[0]?.entries[0]?.award?.title, 'Winner')
+  const directory = mergeDirectoryApps([{
+    ...apps[0]!,
+    slug: 'first',
+    category: 'Games',
+    type: 'nimiq',
+    featured: true,
+    logo: 'https://app.example/logo.png',
+  }], index.apps)
+  assert.deepEqual(index.cycles, ['cycle2'])
+  const first = directory.filter(app => app.id === 'nimiq/first')
+  assert.equal(first.length, 1)
+  assert.equal(first[0]?.featured, true)
+  assert.equal(first[0]?.logo, 'https://app.example/logo.png')
+  assert.deepEqual(first[0]?.cycles, ['cycle2'])
+  assert.deepEqual(directory.filter(app => app.availability === 'reachable').map(app => app.id), ['competition/cycle2/builder1'])
+  assert.equal(directory.filter(app => app.cycles.includes('cycle2')).length, 4)
+  assert.equal(directory.find(app => app.id === 'competition/cycle2/builder2')?.logo, 'https://app.example/submission-icon.png')
+  assert.equal(findCompetitionApp(apps, 'cycle2/builder2')?.submissions[0]?.award?.title, 'Winner')
 })
 
 test('finds the existing app route by the competition submission ID', () => {

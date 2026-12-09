@@ -63,22 +63,22 @@ export function findCompetitionApp(apps: CompetitionCatalogApp[], id: string) {
 }
 
 export function competitionIndex(apps: CompetitionCatalogApp[]) {
-  const cycles = new Map<string, { id: string, appId: string, name: string, category: string, award?: z.infer<typeof award> }[]>()
-  for (const app of apps) {
-    for (const { id, cycle, name, category, award } of app.submissions) {
-      const entries = cycles.get(cycle) ?? []
-      entries.push({ id, appId: app.id, name, category, award })
-      cycles.set(cycle, entries)
-    }
-  }
+  const entries = apps.map(({ id, type, category, name, url, logo, description, developer, availability, submissions }) => ({
+    id,
+    type,
+    category,
+    name,
+    url,
+    logo: logo || submissions.find(submission => submission.icon)?.icon || '',
+    description,
+    developer,
+    availability,
+    cycles: [...new Set(submissions.map(submission => submission.cycle))],
+  }))
 
   return {
-    apps: apps.filter(app => app.availability === 'reachable').map(({ id, type, category, name, url, logo, description, developer }) => ({
-      id, type, category, name, url, logo, description, developer,
-    })),
-    cycles: [...cycles].map(([cycle, entries]) => ({
-      cycle,
-      entries: entries.sort((a, b) => Number(!!b.award) - Number(!!a.award) || a.name.localeCompare(b.name, 'en')),
-    })).sort((a, b) => Number(b.cycle.slice(5)) - Number(a.cycle.slice(5))),
+    apps: entries,
+    cycles: [...new Set(entries.flatMap(app => app.cycles))]
+      .sort((a, b) => Number(b.slice(5)) - Number(a.slice(5))),
   }
 }

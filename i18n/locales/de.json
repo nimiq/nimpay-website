@@ -366,8 +366,7 @@
   "competition": {
     "title": "Mini-App-Wettbewerb",
     "cycle": "Runde {number}",
-    "winners": "Gewinner",
-    "entries": "Weitere Einreichungen",
+    "allCycles": "Alle Runden",
     "unavailable": "Der Wettbewerbskatalog ist nicht verfügbar.",
     "launchUnavailable": "Startlink nicht verfügbar.",
     "screenshots": "Screenshots",

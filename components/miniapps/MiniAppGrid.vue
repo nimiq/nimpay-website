@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import type { MiniApp } from '~~/server/utils/miniapps'
-import type { CompetitionIndex } from '~/utils/competitionCatalog'
+import type { DirectoryApp } from '~/utils/miniAppDirectory'
 
-defineProps<{ apps: (MiniApp | CompetitionIndex['apps'][number])[], query?: string }>()
+defineProps<{ apps: DirectoryApp[], query?: string }>()
 const emit = defineEmits<{ clear: [] }>()
 const { t } = useI18n()
 
@@ -19,11 +18,10 @@ const suggestions = ['shopping', 'utility', 'gaming', 'finance'] as const
     >
       <li
         v-for="app in apps"
-        :key="'id' in app ? app.id : `${app.type}/${app.slug}`"
+        :key="app.id"
         class="h-full"
       >
-        <CompetitionMiniAppCard v-if="'id' in app" :app="app" />
-        <MiniAppCard v-else :app="app" />
+        <MiniAppCard :app="app" />
       </li>
     </TransitionGroup>
     <div v-else class="min-h-[560px] flex flex-col items-center justify-center gap-6 py-16 text-center">

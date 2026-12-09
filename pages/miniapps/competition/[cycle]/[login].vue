@@ -19,7 +19,7 @@ useSeoMeta({ title: () => `${app.value?.name  } · Nimiq Pay`, description: () =
 
 <template>
   <article v-if="app" class="mx-auto max-w-4xl flex flex-col gap-10 py-12">
-    <NuxtLink :to="localePath('/miniapps/competition')" class="self-start text-sm font-bold focus-ring">
+    <NuxtLink :to="{ path: localePath('/miniapps'), query: { cycle: route.params.cycle } }" class="self-start text-sm font-bold focus-ring">
       {{ t('competition.title') }}
     </NuxtLink>
     <header class="flex items-center gap-5">

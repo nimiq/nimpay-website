@@ -5,9 +5,9 @@ export type MiniAppVtElement = 'logo' | 'name' | 'badge' | 'description' | 'deve
 
 interface Selection { key: string, surface: MiniAppSurface }
 
-type AppRef = Pick<MiniApp, 'type' | 'slug'>
+type AppRef = Pick<MiniApp, 'type' | 'slug'> | { id: string }
 
-const appKey = (app: AppRef) => `${app.type}/${app.slug}`
+const appKey = (app: AppRef) => 'id' in app ? app.id : `${app.type}/${app.slug}`
 
 // Shared-element view transitions: `view-transition-name` must be unique per
 // page, but featured apps render in both the strip and the grid. So static
