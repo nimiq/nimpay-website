@@ -14,7 +14,7 @@ Object.groupBy ||= /** @type {typeof Object.groupBy} */ ((items, callback) => {
 
 export default withNuxt(
   antfu({
-    ignores: ['.playwright-mcp/**'],
+    ignores: ['.playwright-mcp/**', 'workers/**/worker-configuration.d.ts', 'workers/**/dist/**', 'workers/**/.wrangler/**'],
     jsonc: false,
     lessOpinionated: true,
     pnpm: false,

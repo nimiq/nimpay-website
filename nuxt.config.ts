@@ -159,6 +159,9 @@ export default defineNuxtConfig({
   },
 
   hooks: {
+    'prepare:types': function({ tsConfig }) {
+      tsConfig.exclude?.push('../workers/**')
+    },
     'nitro:config': async function(nitroConfig) {
       const apps = await fetchMiniApps()
       const detailRoutes = apps.flatMap((app: MiniApp) => {
