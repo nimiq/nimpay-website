@@ -83,24 +83,38 @@ export async function prune(db: D1Database, now: number) {
 export async function snapshot(request: Request, db: D1Database, cache: Cache) {
   const key = new Request(request.url)
   const cached = await cache.match(key).catch(() => undefined)
-  if (cached) {
-    if (cached.headers.get('etag') === request.headers.get('if-none-match'))
-      return new Response(null, { status: 304, headers: cached.headers })
-    return cached
+  const now = Date.now()
+  let expires = Number(cached?.headers.get('x-snapshot-expires'))
+  let etag = cached?.headers.get('etag')
+  let body: BodyInit | null
+  if (cached && etag && expires > now) {
+    body = cached.body
+  }
+  else {
+    const row = await db.prepare('SELECT body, etag, generated_at FROM publication')
+      .first<{ body: string, etag: string, generated_at: number }>()
+    if (!row || row.generated_at <= now - 2 * DAY)
+      return new Response(null, { status: 503, headers: { 'access-control-allow-origin': '*' } })
+    body = row.body
+    etag = row.etag
+    expires = Math.min(now + 3_600_000, row.generated_at + 2 * DAY)
+    const entry = new Response(body, {
+      headers: {
+        'etag': etag,
+        'x-snapshot-expires': String(expires),
+        'cache-control': 'public, max-age=3600',
+      },
+    })
+    await cache.put(key, entry).catch(() => undefined)
   }
 
-  const row = await db.prepare('SELECT body, etag, generated_at FROM publication')
-    .first<{ body: string, etag: string, generated_at: number }>()
-  if (!row || row.generated_at <= Date.now() - 2 * DAY)
-    return new Response(null, { status: 503, headers: { 'access-control-allow-origin': '*' } })
-  const ttl = Math.min(3600, Math.floor((row.generated_at + 2 * DAY - Date.now()) / 1000))
   const headers = {
     'content-type': 'application/json',
-    'cache-control': `public, max-age=${ttl}`,
+    'cache-control': `public, max-age=${Math.floor((expires - now) / 1000)}`,
     'access-control-allow-origin': '*',
-    'etag': row.etag,
+    'access-control-expose-headers': 'ETag',
+    'etag': etag,
   }
-  const response = new Response(row.body, { headers })
-  await cache.put(key, response.clone()).catch(() => undefined)
-  return request.headers.get('if-none-match') === row.etag ? new Response(null, { status: 304, headers }) : response
+  const match = request.headers.get('if-none-match')?.replace(/^W\//, '') === etag.replace(/^W\//, '')
+  return match ? new Response(null, { status: 304, headers }) : new Response(body, { headers })
 }

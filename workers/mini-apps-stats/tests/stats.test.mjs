@@ -6,7 +6,7 @@ import { after, before, beforeEach, test } from 'node:test'
 import { getPlatformProxy } from 'wrangler'
 import worker from '../src/index.ts'
 import { exportMetrics } from '../src/posthog.ts'
-import { prune, publish } from '../src/publication.ts'
+import { prune, publish, snapshot } from '../src/publication.ts'
 import { DAY, utcDay } from '../src/reports.ts'
 
 const now = Date.now() - 1000
@@ -142,6 +142,36 @@ test('published totals omit small cohorts, current day and stale data, and serve
   globalThis.fetch = async () => Response.json({ version: 1, apps: [] })
   await assert.rejects(publish(db, now + DAY))
   assert.equal(await db.prepare('SELECT generated_at FROM publication').first('generated_at'), now)
+})
+
+test('compressed clients revalidate on D1 reads and cache hits despite edge TTL overrides', async () => {
+  await publish(db, now)
+  const endpoint = `${url}stats.json`
+  const etag = await db.prepare('SELECT etag FROM publication').first('etag')
+  const conditional = new Request(endpoint, { headers: { 'if-none-match': `W/${etag}` } })
+  let cached
+  const cache = {
+    async match() { return cached?.clone() },
+    async put(_, entry) {
+      cached = entry
+      cached.headers.set('cache-control', 'public, max-age=14400')
+    },
+  }
+  const cold = await snapshot(conditional, db, cache)
+  assert.equal(cold.status, 304)
+  await db.exec('DELETE FROM publication;')
+  const warm = await snapshot(conditional, db, cache)
+  assert.equal(warm.status, 304)
+  const response = await snapshot(new Request(endpoint), db, cache)
+  assert.equal(response.status, 200)
+  for (const result of [warm, response]) {
+    assert.equal(result.headers.get('access-control-expose-headers'), 'ETag')
+    const ttl = Number(result.headers.get('cache-control').split('max-age=')[1])
+    assert.ok(ttl > 0 && ttl <= 3600)
+  }
+  assert.equal((await response.json()).apps.length, 2)
+  cached.headers.set('x-snapshot-expires', String(now - 1))
+  assert.equal((await snapshot(conditional, db, cache)).status, 503)
 })
 
 test('PostHog receives only finalized coarse counts once and excludes small cohorts', async () => {

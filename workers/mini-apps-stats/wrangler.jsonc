@@ -9,7 +9,7 @@
   "observability": { "enabled": false },
   "triggers": { "crons": ["15 0 * * *"] },
   "d1_databases": [
-    { "binding": "DB", "database_name": "mini-apps-stats", "database_id": "00000000-0000-0000-0000-000000000000" }
+    { "binding": "DB", "database_name": "mini-apps-stats", "database_id": "358d2a2a-5825-4b81-86ba-4a8fa9582818" }
   ],
   "ratelimits": [
     { "name": "INGEST_LIMIT", "namespace_id": "39801", "simple": { "limit": 120, "period": 60 } }
