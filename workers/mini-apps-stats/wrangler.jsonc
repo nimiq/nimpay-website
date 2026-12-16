@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mini-apps-stats",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": false,
+  "routes": [{ "pattern": "stats.nimpay.app", "custom_domain": true }],
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "triggers": { "crons": ["15 0 * * *"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "mini-apps-stats", "database_id": "358d2a2a-5825-4b81-86ba-4a8fa9582818" }
+  ],
+  "ratelimits": [
+    { "name": "INGEST_LIMIT", "namespace_id": "39801", "simple": { "limit": 120, "period": 60 } }
+  ]
+}
