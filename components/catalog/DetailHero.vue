@@ -6,7 +6,6 @@ const props = defineProps<{ app: CatalogApp, isLaunchable: boolean }>()
 const COPIED_MS = 2000
 
 const { t } = useI18n()
-const router = useRouter()
 const localePath = useLocalePath()
 const kindOf = useMiniAppKind()
 const { vtDetailStyle } = useMiniAppViewTransition()
@@ -27,28 +26,16 @@ async function share() {
   copiedTimer = setTimeout(() => { copied.value = false }, COPIED_MS)
 }
 onBeforeUnmount(() => clearTimeout(copiedTimer))
-
-function goBack(event: MouseEvent) {
-  const previous = router.options.history.state.back
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof previous !== 'string')
-    return
-  if (previous.split('?')[0] !== localePath('/miniapps'))
-    return
-  event.preventDefault()
-  router.back()
-}
 </script>
 
 <template>
   <header class="hero" :class="{ plain: !hasArt }">
-    <CatalogStage v-if="hasArt" :app="app" />
-    <div class="toolbar">
-      <a :href="localePath('/miniapps')" class="round focus-ring" :aria-label="t('detail.back')" @click="goBack">
-        <CatalogIcon name="back" />
-      </a>
+    <CatalogStage v-if="hasArt" :app="app" :art-name="vtDetailStyle(app.id, 'art')?.viewTransitionName" />
+    <div data-still class="toolbar">
+      <BackLink :to="localePath('/miniapps')" :also-back-to="localePath('/miniapps/competition')" :label="t('catalog.back')" class="round" />
       <div class="flex items-center gap-3 lg:flex-row-reverse">
         <span role="status" class="text-sm font-bold text-white">{{ copied ? t('catalog.linkCopied') : '' }}</span>
-        <button type="button" class="round focus-ring" :aria-label="t('catalog.share')" @click="share">
+        <button type="button" class="icon-button round focus-ring" :aria-label="t('catalog.share')" @click="share">
           <CatalogIcon :name="copied ? 'check' : 'share'" />
         </button>
       </div>
@@ -119,25 +106,24 @@ function goBack(event: MouseEvent) {
   padding: 0 var(--catalog-gutter);
   align-items: center;
   justify-content: space-between;
+  view-transition-name: art-controls;
 }
 
 .round {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: none;
-  border-radius: 999px;
   background: rgb(31 35 72 / 0.55);
   color: #ffffff;
-  font-size: 20px;
-  cursor: pointer;
-  transition: background-color 0.2s ease-out;
 }
 
 .round:hover {
   background: rgb(31 35 72 / 0.85);
+}
+
+.plain .round {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.plain .round:hover {
+  background: rgb(255 255 255 / 0.25);
 }
 
 .content {

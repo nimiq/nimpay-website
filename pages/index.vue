@@ -1,12 +1,11 @@
 <script setup lang="ts">
-definePageMeta({ ecosystemBanner: true })
+import type { MiniAppCatalog } from '~/utils/miniAppCatalog'
+import { discoverShelves } from '~/utils/miniAppCatalog'
 
 const { t } = useI18n()
-const { data: apps } = await useMiniApps()
-const featured = computed(() => apps.value
-  .filter(a => a.featured)
-  .sort((a, b) => a.name.localeCompare(b.name))
-  .slice(0, 3))
+const { data: showcase } = await useAsyncData('landing-mini-apps', () => $fetch<MiniAppCatalog>('/api/miniapps/catalog'), {
+  transform: catalog => ({ apps: discoverShelves(catalog).hero, total: catalog.apps.length }),
+})
 
 useSeoMeta({
   title: () => t('landing.metaTitle'),
@@ -21,15 +20,17 @@ defineOgImage('LandingCard', {
 </script>
 
 <template>
-  <div class="flex flex-col gap-20 sm:gap-28">
+  <div>
     <LandingHero />
-    <LandingFactsStrip :count="apps.length" />
-    <LandingFeatures />
-    <LandingMarqueeBands />
-    <LandingHowItWorks />
-    <LandingAssetsNetworks />
-    <LandingMiniApps v-if="featured.length" :apps="featured" :total="apps.length" />
-    <LandingFaq />
-    <LandingDownload />
+    <PageSheet>
+      <LandingFacts :count="showcase?.total ?? 0" />
+      <LandingFeatures />
+      <LandingValues />
+      <LandingHowItWorks />
+      <LandingAssets />
+      <LandingMiniApps v-if="showcase?.apps.length" v-bind="showcase" />
+      <LandingFaq />
+      <LandingDownload />
+    </PageSheet>
   </div>
 </template>

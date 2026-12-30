@@ -3,11 +3,11 @@ import type { RouteLocationRaw } from 'vue-router'
 import type { CatalogApp } from '~/utils/miniAppCatalog'
 import { NuxtLink } from '#components'
 
-defineProps<{ app: Pick<CatalogApp, 'art' | 'logo' | 'name'>, to?: RouteLocationRaw }>()
+defineProps<{ app: Pick<CatalogApp, 'art' | 'logo' | 'name'>, to?: RouteLocationRaw, artName?: string }>()
 </script>
 
 <template>
-  <div class="stage" aria-hidden="true">
+  <div class="stage" :style="{ '--art-name': artName }" aria-hidden="true">
     <CatalogArt :app="app" class="backdrop" eager />
     <component :is="to ? NuxtLink : 'div'" :to="to" class="frame" :tabindex="to ? -1 : undefined">
       <CatalogArt :app="app" class="fill" eager />
@@ -20,6 +20,7 @@ defineProps<{ app: Pick<CatalogApp, 'art' | 'logo' | 'name'>, to?: RouteLocation
 .stage {
   position: absolute;
   inset: 0;
+  view-transition-name: var(--art-name, none);
 }
 
 .stage::after {
@@ -57,6 +58,10 @@ defineProps<{ app: Pick<CatalogApp, 'art' | 'logo' | 'name'>, to?: RouteLocation
 }
 
 @media (min-width: 1024px) {
+  .stage {
+    view-transition-name: none;
+  }
+
   .backdrop {
     height: 100%;
     mask-image: none;
@@ -82,6 +87,7 @@ defineProps<{ app: Pick<CatalogApp, 'art' | 'logo' | 'name'>, to?: RouteLocation
     box-shadow: 0 32px 70px -24px rgb(8 10 30 / 0.7);
     aspect-ratio: 16 / 9;
     transform: translateY(-50%);
+    view-transition-name: var(--art-name, none);
   }
 
   .frame > * {

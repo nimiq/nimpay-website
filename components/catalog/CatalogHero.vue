@@ -9,6 +9,7 @@ const SWIPE_PX = 48
 const { t } = useI18n()
 const localePath = useLocalePath()
 const kindOf = useMiniAppKind()
+const { select, vtStyle } = useMiniAppViewTransition()
 
 const index = shallowRef(0)
 const app = computed(() => props.picks[index.value % props.picks.length]!)
@@ -71,15 +72,15 @@ onBeforeUnmount(() => clearInterval(timer))
     @touchstart.passive="startSwipe" @touchend="endSwipe" @touchcancel="touchStart = undefined"
   >
     <Transition name="art">
-      <CatalogStage :key="app.id" :app="app" :to="localePath(`/miniapps/${app.id}`)" />
+      <CatalogStage :key="app.id" :app="app" :to="localePath(`/miniapps/${app.id}`)" :art-name="vtStyle(app.id, 'hero', 'art')?.viewTransitionName" @click="select(app.id, 'hero')" />
     </Transition>
     <div class="content">
       <div :key="app.id" class="copy">
         <p class="badge">
           {{ showGroup ? t(`catalog.groups.${app.group}`) : t('catalog.featuredIn', { group: t(`catalog.groups.${app.group}`) }) }}
         </p>
-        <NuxtLink :to="localePath(`/miniapps/${app.id}`)" class="block rounded-lg !text-white no-underline focus-ring">
-          <h2 class="name">
+        <NuxtLink :to="localePath(`/miniapps/${app.id}`)" class="block rounded-lg !text-white no-underline focus-ring" @click="select(app.id, 'hero')">
+          <h2 class="name" :style="vtStyle(app.id, 'hero', 'name')">
             {{ app.name }}
           </h2>
           <p class="m-0 mt-1.5 line-clamp-2 text-base text-white/85 lg:mt-4 lg:text-xl lg:leading-snug">
@@ -95,7 +96,7 @@ onBeforeUnmount(() => clearInterval(timer))
           <OpenAppLink :app="app" variant="hero" />
           <NuxtLink
             :to="localePath(`/miniapps/${app.id}`)" :aria-label="t('catalog.aboutNamed', { name: app.name })"
-            class="grid h-12 w-12 place-items-center rounded-full bg-white/15 text-[22px] !text-white transition-colors duration-200 hover:bg-white/25 focus-ring"
+            class="grid h-12 w-12 place-items-center rounded-full bg-white/15 text-[22px] !text-white transition-colors duration-200 hover:bg-white/25 focus-ring" @click="select(app.id, 'hero')"
           >
             <CatalogIcon name="info" />
           </NuxtLink>
@@ -191,7 +192,8 @@ onBeforeUnmount(() => clearInterval(timer))
 }
 
 .thumbs > * {
-  flex: 0 1 56px;
+  flex: 0 1 auto;
+  width: 56px;
 }
 
 .thumb {
@@ -282,6 +284,7 @@ onBeforeUnmount(() => clearInterval(timer))
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .thumb,
   .copy > *,
   .art-enter-active,
   .art-leave-active {

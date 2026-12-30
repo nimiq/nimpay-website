@@ -31,6 +31,10 @@ watch(query, (value) => {
 })
 onBeforeUnmount(() => clearTimeout(timer))
 onBeforeRouteLeave(() => clearTimeout(timer))
+onBeforeRouteUpdate((to) => {
+  if (to.query.q === undefined)
+    clearTimeout(timer)
+})
 
 const input = useTemplateRef<HTMLInputElement>('input')
 onMounted(() => input.value?.focus({ preventScroll: true }))
@@ -77,7 +81,7 @@ const count = computed(() => results.value.length + (pasted.value ? 1 : 0))
 </script>
 
 <template>
-  <div class="search clear-of-bars">
+  <div class="search">
     <h1 class="sr-only">
       {{ t('catalog.search') }}
     </h1>
@@ -121,7 +125,7 @@ const count = computed(() => results.value.length + (pasted.value ? 1 : 0))
         </div>
         <div class="flex flex-wrap gap-2.5">
           <button v-for="item in searches" :key="item" type="button" class="suggestion focus-ring" @click="term = item">
-            <CatalogIcon name="clock" class="text-tertiary" />{{ item }}
+            <CatalogIcon name="clock" class="shrink-0 text-tertiary" /><span class="truncate">{{ item }}</span>
           </button>
         </div>
       </section>
@@ -231,6 +235,7 @@ const count = computed(() => results.value.length + (pasted.value ? 1 : 0))
   border-radius: 999px;
   background: var(--surface-1);
   transition: border-color 0.2s ease-out;
+  view-transition-name: catalog-search;
 }
 
 .field:focus-within {
@@ -279,6 +284,7 @@ const count = computed(() => results.value.length + (pasted.value ? 1 : 0))
 
 .suggestion {
   display: inline-flex;
+  max-width: 100%;
   align-items: center;
   gap: 6px;
   padding: 9px 16px;

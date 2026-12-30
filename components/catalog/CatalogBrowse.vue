@@ -43,7 +43,7 @@ const title = computed(() => {
 
 <template>
   <section class="flex flex-col gap-4" :aria-label="title">
-    <h2 class="m-0 text-xl font-extrabold tracking-[-0.01em] text-[var(--heading-contrast)] lg:text-[28px]">
+    <h2 class="section-title">
       {{ title }} <small class="ml-1 text-sm font-semibold text-tertiary lg:text-lg">{{ apps.length }}</small>
     </h2>
     <CatalogChoices v-model="category" look="chips" :options="categories" :label="t('detail.category')" />

@@ -27,6 +27,7 @@
     "facts": {
       "free": "100% grátis",
       "selfCustodial": "Autocustódia",
+      "instant": "Confirmação instantânea",
       "miniApps": "{count} mini apps",
       "currencies": "NIM · USDT",
       "acceptance": "Paga com BTC Lightning e cartão NAKA"
@@ -36,21 +37,18 @@
       "payments": {
         "title": "Pagamentos rápidos primeiro",
         "body": "O Nimiq Pay está totalmente focado em pagamentos do mundo real. Abre a app, toca em PAY, digitaliza um código QR — o teu café fica pago antes de a fila andar.",
-        "label": "Pagamentos rápidos primeiro",
         "cta": "Experimenta a demo"
       },
       "currencies": {
         "title": "O teu dinheiro, a tua escolha",
         "body": "Guarda e gasta NIM ou USDT. A app escolhe a rede certa em cada pagamento, para nunca pensares em blockchains.",
         "alt": "Ecrã principal do Nimiq Pay a mostrar um saldo em USDT",
-        "label": "Confirmação instantânea",
         "cta": "Descarregar a app"
       },
       "rewards": {
         "title": "Mini apps Nimiq e EVM",
         "body": "Abre mini apps diretamente na tua carteira — jogos, lojas e ferramentas construídas em Nimiq e em cadeias EVM.",
         "alt": "Painel de descoberta de mini apps no Nimiq Pay",
-        "label": "Mini apps incluídas",
         "cta": "Explorar as Mini Apps"
       },
       "custody": {
@@ -77,14 +75,9 @@
         "title": "Explora as mini apps",
         "body": "Jogos, lojas e ferramentas em Nimiq e EVM — diretamente dentro da app."
       },
-      "label": "Pagamentos rápidos primeiro",
-      "body": "O Nimiq Pay foi feito para a rapidez. Sem menus complexos nem interfaces de trading. Abre a app, digitaliza e confirma.",
-      "goToStep": "Ir para {step}",
-      "prev": "Passo anterior",
-      "next": "Próximo passo"
+      "body": "O Nimiq Pay foi feito para a rapidez. Sem menus complexos nem interfaces de trading. Abre a app, digitaliza e confirma."
     },
     "miniapps": {
-      "eyebrow": "Mini Apps",
       "title": "Uma loja de apps dentro da tua carteira",
       "body": "Jogos, lojas e ferramentas que abrem diretamente no Nimiq Pay — obtidos em direto do catálogo comunitário.",
       "browseAll": "Explora as {count} mini apps"
@@ -123,7 +116,6 @@
       "body": "Grátis, com autocustódia, pronta em minutos."
     },
     "marquee": {
-      "label": "Os nossos valores",
       "title": "O que define o Nimiq Pay?",
       "body": "Simples, rápido e seguro. Criámos uma experiência de pagamentos cripto que acompanha o ritmo da tua vida.",
       "selfCustodial": "Autocustódia",
@@ -134,7 +126,6 @@
       "scanPay": "Digitaliza e paga"
     },
     "assets": {
-      "label": "Ativos e redes",
       "title": "O teu dinheiro, a tua escolha",
       "body": "Gasta NIM nativo ou USDT estável. O Nimiq Pay trata do encaminhamento complexo entre redes para te poderes focar no pagamento.",
       "bestFor": "Ideal para",
@@ -274,8 +265,7 @@
     "typeLabel": "Filtrar por tipo de cadeia"
   },
   "card": {
-    "details": "Detalhes",
-    "linkLabel": "{name} – mini app {type}"
+    "details": "Detalhes"
   },
   "detail": {
     "back": "Todas as mini apps",
@@ -283,7 +273,6 @@
     "source": "Código-fonte",
     "url": "Website",
     "report": "Reportar esta app",
-    "directory": "Diretório",
     "curated": "Selecionada",
     "supportedAssets": "Ativos suportados",
     "network": "Rede",
@@ -293,7 +282,6 @@
     "title": "Reportar esta Mini App",
     "description": "Sinaliza um item malicioso, enganoso ou ofensivo. O teu reporte abre uma issue para os responsáveis analisarem. Não precisas de conta.",
     "choose": "Seleciona uma opção",
-    "optional": "(opcional)",
     "summaryPlaceholder": "Qual é o problema deste item e por que deve ser analisado?",
     "contactPlaceholder": "nome{'@'}exemplo.com",
     "submit": "Enviar reporte",
@@ -341,7 +329,7 @@
   },
   "submit": {
     "media": {
-      "description": "Descrição completa (opcional)",
+      "description": "Descrição completa",
       "cover": "Capa vertical",
       "wide": "Capa horizontal",
       "screenshots": "Capturas de ecrã",

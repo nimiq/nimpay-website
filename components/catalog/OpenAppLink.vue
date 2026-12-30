@@ -20,7 +20,7 @@ const isGame = computed(() => props.app.category === 'Games')
   <a
     :href="href"
     :aria-label="t(isGame ? 'catalog.playNamed' : 'catalog.openNamed', { name: app.name })"
-    class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full font-bold no-underline transition-[background-color,filter,scale] duration-200 ease-out active:scale-95 focus-ring"
+    class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full font-bold no-underline [transition-property:background-color,filter,scale] duration-200 ease-out active:scale-95 focus-ring"
     :class="VARIANTS[variant]"
     @click="open"
   >

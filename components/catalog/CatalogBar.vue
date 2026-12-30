@@ -43,7 +43,7 @@ onMounted(() => {
     </h1>
   </div>
   <div class="tab-row" :class="{ dark: isOverArt, frosted: isFrosted, pinned }">
-    <nav ref="nav" class="tabs scrollbar-none" :aria-label="t('catalog.title')">
+    <nav ref="nav" data-still class="tabs scrollbar-none" :aria-label="t('catalog.title')">
       <CatalogNavLink
         v-for="item in tabs" :key="item.tab ?? 'discover'"
         :to="catalogLink({ tab: item.tab })" :current="item.tab === tab"
@@ -68,6 +68,7 @@ onMounted(() => {
   align-items: flex-end;
   height: 60px;
   padding: 0 var(--catalog-gutter) 4px;
+  view-transition-name: catalog-title;
 }
 
 .tab-row {
@@ -81,6 +82,7 @@ onMounted(() => {
   padding: 0 var(--catalog-gutter);
   color: var(--heading-contrast);
   transition: background-color 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out;
+  view-transition-name: catalog-tabs;
 }
 
 .tab-row.dark {
@@ -155,6 +157,7 @@ onMounted(() => {
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.2s ease-out;
+  view-transition-name: catalog-search;
 }
 
 .search:hover {

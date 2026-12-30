@@ -35,12 +35,12 @@ onMounted(() => {
 
 <template>
   <section :aria-labelledby="headingId">
-    <header class="mb-3.5 flex items-end justify-between gap-4 lg:mb-5">
-      <div class="min-w-0">
-        <h2 :id="headingId" class="m-0 text-xl font-extrabold leading-tight tracking-[-0.01em] text-balance text-[var(--heading-contrast)] lg:text-[28px]">
+    <header class="mb-3.5 flex flex-wrap justify-end gap-x-4 gap-y-2 lg:mb-5" :class="action ? 'items-[last_baseline]' : 'items-end'">
+      <div class="min-w-0 flex-[1_1_9rem]">
+        <h2 :id="headingId" class="section-title">
           {{ title }}
         </h2>
-        <p v-if="subtitle" class="m-0 mt-0.5 text-sm text-tertiary lg:text-base">
+        <p v-if="subtitle" class="m-0 mt-0.5 max-w-[68ch] text-sm text-tertiary lg:text-base">
           {{ subtitle }}
         </p>
       </div>
@@ -53,7 +53,7 @@ onMounted(() => {
             v-for="[direction, enabled, label] in ([[-1, canScroll.back, t('catalog.previous')], [1, canScroll.forward, t('catalog.next')]] as const)"
             :key="direction"
             type="button" :disabled="!enabled" :aria-label="label"
-            class="grid h-9 w-9 cursor-pointer place-items-center rounded-full border-none bg-[var(--surface-3)] text-xl text-[var(--heading-contrast)] transition-[background-color,opacity] duration-200 hover:bg-[var(--border-default)] disabled:cursor-default disabled:opacity-35 focus-ring"
+            class="grid h-9 w-9 cursor-pointer place-items-center rounded-full border-none bg-[var(--surface-3)] text-xl text-[var(--heading-contrast)] [transition-property:background-color,opacity] duration-200 hover:bg-[var(--border-default)] disabled:cursor-default disabled:opacity-35 focus-ring"
             @click="scrollRail(direction)"
           >
             <CatalogIcon :name="direction < 0 ? 'back' : 'next'" />

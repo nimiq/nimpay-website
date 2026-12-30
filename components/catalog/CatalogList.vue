@@ -14,14 +14,9 @@ const sorted = computed(() => isDefaultSort.value ? matching.value : sortApps(ma
 </script>
 
 <template>
-  <div class="list clear-of-bars">
+  <div class="list page-sheet">
     <header class="flex items-center gap-3.5">
-      <CatalogNavLink
-        :to="back" :aria-label="t('catalog.back')"
-        class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--surface-3)] text-xl !text-[var(--heading-contrast)] transition-colors duration-200 hover:bg-[var(--border-default)] focus-ring"
-      >
-        <CatalogIcon name="back" />
-      </CatalogNavLink>
+      <BackLink :to="back" :label="t('catalog.back')" />
       <div class="min-w-0">
         <h1 class="m-0 text-[22px] font-extrabold leading-tight tracking-[-0.01em] text-[var(--heading-contrast)] lg:text-[34px]">
           {{ title }}

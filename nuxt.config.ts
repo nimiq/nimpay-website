@@ -78,6 +78,7 @@ export default defineNuxtConfig({
     baseUrl: SITE_URL,
     defaultLocale: DEFAULT_LOCALE,
     strategy: 'prefix_except_default',
+    skipSettingLocaleOnNavigate: true,
     locales: [...I18N_LOCALES],
     detectBrowserLanguage: {
       useCookie: true,

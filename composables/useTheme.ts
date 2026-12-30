@@ -16,6 +16,7 @@ function useSystemPrefersDark() {
     mediaQueryAttached = true
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
     mq.addEventListener('change', e => prefersDark.value = e.matches)
+    onNuxtReady(() => prefersDark.value = mq.matches)
   }
   return prefersDark
 }

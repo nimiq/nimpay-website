@@ -3,15 +3,16 @@ import type { CatalogApp } from '~/utils/miniAppCatalog'
 
 defineProps<{ app: CatalogApp }>()
 const localePath = useLocalePath()
+const { select, vtStyle } = useMiniAppViewTransition()
 </script>
 
 <template>
-  <article class="wide">
+  <article class="wide" :style="app.art !== app.logo && vtStyle(app.id, 'wide', 'art')">
     <CatalogArt :app="app" look="bleed" class="art" />
-    <NuxtLink :to="localePath(`/miniapps/${app.id}`)" class="title focus-ring">
-      <MiniAppLogo :logo="app.logo" :url="app.url" :name="app.name" class="h-10 w-10 rounded-[10px] bg-white" />
+    <NuxtLink :to="localePath(`/miniapps/${app.id}`)" class="title focus-ring" @click="select(app.id, 'wide')">
+      <MiniAppLogo :logo="app.logo" :url="app.url" :name="app.name" class="h-10 w-10 rounded-[10px] bg-white" :style="vtStyle(app.id, 'wide', 'logo')" />
       <span class="min-w-0">
-        <strong class="block truncate font-bold text-white">{{ app.name }}</strong>
+        <strong class="block truncate font-bold text-white" :style="vtStyle(app.id, 'wide', 'name')">{{ app.name }}</strong>
         <span class="block truncate text-[13px] text-white/75">{{ app.tagline }}</span>
       </span>
     </NuxtLink>

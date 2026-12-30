@@ -47,7 +47,7 @@ export function catalogLink(next: Partial<CatalogState>) {
 export function isSameCatalogView(a: LocationQuery, b: LocationQuery) {
   const viewOf = (query: LocationQuery) => {
     const { tab, list, collection, q } = parseCatalogQuery(query)
-    return JSON.stringify([tab, list, collection, q !== null])
+    return q === null ? JSON.stringify([tab, list, collection]) : 'search'
   }
   return viewOf(a) === viewOf(b)
 }

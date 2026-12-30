@@ -3,9 +3,9 @@ import { motion } from 'motion-v'
 import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, DialogTrigger } from 'reka-ui'
 
 const route = useRoute()
-const localePath = useLocalePath()
+const getRouteBaseName = useRouteBaseName()
 
-const isLanding = computed(() => route.path === localePath('/'))
+const isLanding = computed(() => getRouteBaseName(route) === 'index')
 const showSubmit = computed(() => route.path.includes('/miniapps'))
 
 const menuOpen = ref(false)
@@ -15,15 +15,13 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
 
 <template>
   <div class="min-h-screen flex flex-col">
-    <header
-      class="flex items-center justify-between gap-2 sm:gap-3 px-4 py-4 sm:px-8 border-b border-[var(--header-border)] sticky top-0 z-50 bg-[var(--header-bg)] backdrop-blur-xl"
-    >
-      <div class="flex items-center gap-3 sm:gap-7 min-w-0">
-        <NuxtLink :to="$localePath('/')" class="flex items-center min-h-11 gap-2.5 no-underline shrink-0" aria-label="Nimiq Pay">
+    <header class="site-header">
+      <div class="flex items-center gap-3 md:gap-7 min-w-0">
+        <NuxtLink :to="$localePath('/')" class="flex items-center min-h-11 gap-2.5 rounded-lg no-underline shrink-0 focus-ring" aria-label="Nimiq Pay">
           <!-- Landing shows the wordmark on sm+; everywhere else (and landing on mobile) shows the compact hex mark to save header width. -->
           <NimiqPayLogo v-if="isLanding" class="hidden sm:block h-7 w-auto" />
           <motion.span
-            class="w-8 h-8 rounded-lg grid place-items-center overflow-hidden shadow-[0_10px_24px_rgba(255,199,44,0.28)]"
+            class="w-8 h-8 rounded-lg grid place-items-center overflow-hidden"
             :class="isLanding ? 'sm:hidden' : ''"
             aria-hidden="true"
             tabindex="-1"
@@ -34,172 +32,236 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
             <img src="/header-mark.svg" alt="" class="w-full h-full block">
           </motion.span>
         </NuxtLink>
-        <nav class="flex items-center gap-1 sm:gap-2">
-          <NuxtLink
-            :to="$localePath('/miniapps')"
-            class="nav-link inline-flex items-center whitespace-nowrap shrink-0 min-h-11 px-2 sm:px-2.5 py-1.5 rounded-lg text-[14px] font-semibold text-secondary no-underline hover:text-[var(--text-primary)] focus-ring"
-          >
+        <nav class="site-nav flex items-center gap-4 md:gap-7">
+          <NuxtLink :to="$localePath('/miniapps')" prefetch-on="interaction" class="nav-link inline-flex focus-ring">
             {{ $t('nav.miniApps') }}
           </NuxtLink>
-          <a
-            href="https://nimiq.dev"
-            target="_blank"
-            rel="noopener"
-            class="nav-link hidden sm:inline-flex items-center min-h-11 px-2.5 py-1.5 rounded-lg text-[14px] font-semibold text-secondary no-underline hover:text-[var(--text-primary)] focus-ring"
-          >
+          <a href="https://nimiq.dev" target="_blank" rel="noopener" class="nav-link inline-flex max-sm:hidden focus-ring">
             {{ $t('nav.developers') }}
           </a>
-          <a
-            href="https://www.nimiq.com/blog/"
-            target="_blank"
-            rel="noopener"
-            class="nav-link hidden sm:inline-flex items-center min-h-11 px-2.5 py-1.5 rounded-lg text-[14px] font-semibold text-secondary no-underline hover:text-[var(--text-primary)] focus-ring"
-          >
+          <a href="https://www.nimiq.com/blog/" target="_blank" rel="noopener" class="nav-link inline-flex max-sm:hidden focus-ring">
             {{ $t('nav.blog') }}
           </a>
         </nav>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <NuxtLink
-          v-if="isLanding"
-          to="#download"
-          class="hidden md:inline-flex items-center justify-center h-10 px-5 rounded-full bg-[light-dark(#000000,#ffffff)] text-[light-dark(#ffffff,var(--brand-ink))] text-sm font-extrabold no-underline shadow-[var(--button-shadow)] hover:bg-[light-dark(var(--brand-navy),rgba(255,255,255,0.9))] focus-ring"
-        >
+        <NuxtLink v-if="isLanding" to="#download" class="btn-quiet max-md:hidden focus-ring">
           {{ $t('nav.downloadApp') }}
         </NuxtLink>
-        <NuxtLink
-          v-else-if="showSubmit"
-          :to="$localePath('/miniapps/submit')"
-          class="hidden sm:inline-flex items-center justify-center h-10 px-5 rounded-xl bg-[var(--surface-2)] text-[var(--text-primary)] text-sm font-extrabold no-underline hover:bg-[var(--surface-hover)] focus-ring"
-        >
+        <NuxtLink v-else-if="showSubmit" :to="$localePath('/miniapps/submit')" class="btn-quiet max-sm:hidden max-md:px-3.5 focus-ring">
           {{ $t('nav.submitApp') }}
         </NuxtLink>
-        <ThemeSwitcher />
-        <LanguageSwitcher />
-        <DialogRoot v-model:open="menuOpen">
-          <DialogTrigger
-            class="sm:hidden w-11 h-11 grid place-items-center rounded-lg text-secondary hover:text-[var(--text-primary)] hover:bg-[var(--surface-2)] focus-ring"
-            :aria-label="$t('nav.menu')"
-          >
-            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </DialogTrigger>
-          <DialogPortal>
-            <DialogOverlay class="menu-overlay fixed inset-0 z-[60] bg-[rgba(13,16,32,0.45)] backdrop-blur-sm" />
-            <DialogContent
-              class="menu-drawer fixed top-0 right-0 bottom-0 z-[70] w-[80%] max-w-[320px] flex flex-col gap-1 p-5 bg-[var(--app-bg)] border-l border-[var(--header-border)] shadow-[-24px_0_60px_-30px_rgba(13,16,32,0.5)] pt-[max(1.25rem,env(safe-area-inset-top))] pr-[max(1.25rem,env(safe-area-inset-right))]"
-              :aria-describedby="undefined"
-            >
-              <div class="flex items-center justify-between mb-3">
-                <DialogTitle class="m-0 text-[11px] font-extrabold uppercase tracking-[0.14em] text-label">
-                  {{ $t('nav.menu') }}
-                </DialogTitle>
-                <DialogClose
-                  class="w-11 h-11 -mr-2 grid place-items-center rounded-lg text-secondary hover:text-[var(--text-primary)] hover:bg-[var(--surface-2)] focus-ring"
-                  :aria-label="$t('nav.closeMenu')"
-                >
-                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6L6 18" />
-                  </svg>
+        <div data-still class="flex items-center gap-2">
+          <ThemeSwitcher />
+          <LanguageSwitcher />
+          <DialogRoot v-model:open="menuOpen">
+            <DialogTrigger class="icon-button sm:hidden focus-ring" :aria-label="$t('nav.menu')">
+              <CatalogIcon name="menu" />
+            </DialogTrigger>
+            <DialogPortal>
+              <DialogOverlay class="menu-overlay" />
+              <DialogContent class="menu-sheet" :aria-describedby="undefined">
+                <div class="mb-1 flex items-center justify-between">
+                  <DialogTitle class="m-0 text-xl font-extrabold tracking-[-0.01em] text-[var(--heading-contrast)]">
+                    {{ $t('nav.menu') }}
+                  </DialogTitle>
+                  <DialogClose class="icon-button focus-ring" :aria-label="$t('nav.closeMenu')">
+                    <CatalogIcon name="close" />
+                  </DialogClose>
+                </div>
+                <DialogClose as-child>
+                  <a href="https://nimiq.dev" target="_blank" rel="noopener" class="menu-row focus-ring">
+                    {{ $t('nav.developers') }}<CatalogIcon name="external" class="text-tertiary" />
+                  </a>
                 </DialogClose>
-              </div>
-              <DialogClose as-child>
-                <a
-                  href="https://nimiq.dev"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex items-center min-h-12 px-3 rounded-xl text-base font-bold text-secondary no-underline hover:text-[var(--text-primary)] hover:bg-[var(--surface-2)] focus-ring"
-                >
-                  {{ $t('nav.developers') }}
-                </a>
-              </DialogClose>
-              <DialogClose as-child>
-                <a
-                  href="https://www.nimiq.com/blog/"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex items-center min-h-12 px-3 rounded-xl text-base font-bold text-secondary no-underline hover:text-[var(--text-primary)] hover:bg-[var(--surface-2)] focus-ring"
-                >
-                  {{ $t('nav.blog') }}
-                </a>
-              </DialogClose>
-              <DialogClose v-if="isLanding" as-child>
-                <NuxtLink
-                  to="#download"
-                  class="flex items-center justify-center min-h-12 mt-3 px-4 rounded-xl bg-[light-dark(#000000,#ffffff)] text-[light-dark(#ffffff,var(--brand-ink))] text-base font-extrabold no-underline focus-ring"
-                >
-                  {{ $t('nav.downloadApp') }}
-                </NuxtLink>
-              </DialogClose>
-              <DialogClose v-else-if="showSubmit" as-child>
-                <NuxtLink
-                  :to="$localePath('/miniapps/submit')"
-                  class="flex items-center justify-center min-h-12 mt-3 px-4 rounded-xl bg-[var(--surface-2)] text-[var(--text-primary)] text-base font-extrabold no-underline hover:bg-[var(--surface-hover)] focus-ring"
-                >
-                  {{ $t('nav.submitApp') }}
-                </NuxtLink>
-              </DialogClose>
-            </DialogContent>
-          </DialogPortal>
-        </DialogRoot>
+                <DialogClose as-child>
+                  <a href="https://www.nimiq.com/blog/" target="_blank" rel="noopener" class="menu-row focus-ring">
+                    {{ $t('nav.blog') }}<CatalogIcon name="external" class="text-tertiary" />
+                  </a>
+                </DialogClose>
+                <DialogClose v-if="isLanding" as-child>
+                  <NuxtLink to="#download" class="btn-quiet mt-5 focus-ring">
+                    {{ $t('nav.downloadApp') }}
+                  </NuxtLink>
+                </DialogClose>
+                <DialogClose v-else-if="showSubmit" as-child>
+                  <NuxtLink :to="$localePath('/miniapps/submit')" class="btn-quiet mt-5 focus-ring">
+                    {{ $t('nav.submitApp') }}
+                  </NuxtLink>
+                </DialogClose>
+              </DialogContent>
+            </DialogPortal>
+          </DialogRoot>
+        </div>
       </div>
     </header>
-    <EcosystemBanner v-if="route.meta.ecosystemBanner" />
-    <main class="flex-1 px-5 py-8 sm:px-8 sm:py-12 max-w-[1280px] w-full mx-auto">
+    <main class="clear-of-bars flex-1">
       <slot />
     </main>
-    <footer class="px-8 py-6 border-t border-[var(--header-border)] text-center text-[13px] text-tertiary">
-      <p class="my-1">
-        {{ $t('footer.source') }} <a href="https://github.com/nimiq/awesome" target="_blank" rel="noopener" class="inline-flex items-center min-h-11 px-1 no-underline hover:underline focus-ring rounded">nimiq/awesome</a>
+    <footer class="site-footer">
+      <p class="m-0">
+        {{ $t('footer.source') }} <a href="https://github.com/nimiq/awesome" target="_blank" rel="noopener" class="footer-link focus-ring">nimiq/awesome</a>
       </p>
-      <p class="my-1 flex flex-wrap items-center justify-center gap-x-2">
-        <a href="https://nimiq.com" target="_blank" rel="noopener" class="inline-flex items-center min-h-11 px-1 no-underline hover:underline focus-ring rounded">nimiq.com</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://www.nimiq.com/nimiq-pay/" target="_blank" rel="noopener" class="inline-flex items-center min-h-11 px-1 no-underline hover:underline focus-ring rounded">{{ $t('footer.aboutPay') }}</a>
+      <p class="m-0 flex flex-wrap items-center justify-center gap-x-6">
+        <a href="https://nimiq.com" target="_blank" rel="noopener" class="footer-link focus-ring">nimiq.com</a>
+        <a href="https://www.nimiq.com/nimiq-pay/" target="_blank" rel="noopener" class="footer-link focus-ring">{{ $t('footer.aboutPay') }}</a>
       </p>
     </footer>
   </div>
 </template>
 
 <style scoped>
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: var(--site-header-height);
+  padding: 0 var(--catalog-gutter);
+  border-bottom: 1px solid var(--header-border);
+  background: var(--header-bg);
+  backdrop-filter: blur(24px);
+  view-transition-name: site-header;
+}
+
+.site-nav {
+  view-transition-name: site-nav;
+}
+
+.nav-link {
+  position: relative;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease-out;
+}
+
+.nav-link:hover,
 .nav-link.router-link-active {
-  color: var(--text-primary);
+  color: var(--heading-contrast);
+}
+
+.nav-link::after {
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% - 11px);
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--catalog-sky);
+  content: '';
+  transform: scaleX(0);
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.nav-link.router-link-active::after {
+  transform: none;
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(31 35 72 / 0.55);
+}
+
+.menu-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px max(24px, env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
+  background: var(--app-bg);
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--heading-contrast);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 32px;
+  padding: 16px var(--catalog-gutter) max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-link:hover {
   text-decoration: underline;
-  text-decoration-color: var(--brand-yellow);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 9px;
 }
 
-@keyframes menu-overlay-in {
+@media (min-width: 640px) {
+  .site-header {
+    gap: 12px;
+  }
+
+  .site-footer {
+    justify-content: space-between;
+  }
+}
+
+.menu-overlay[data-state='open'] { animation: menu-fade 0.25s ease-out; }
+.menu-overlay[data-state='closed'] { animation: menu-fade-out 0.18s ease-in forwards; }
+.menu-sheet[data-state='open'] { animation: menu-rise 0.36s cubic-bezier(0.16, 1, 0.3, 1); }
+.menu-sheet[data-state='closed'] { animation: menu-sink 0.2s cubic-bezier(0.3, 0, 1, 1) forwards; }
+
+@keyframes menu-fade {
   from { opacity: 0; }
-  to { opacity: 1; }
 }
 
-@keyframes menu-overlay-out {
-  from { opacity: 1; }
+@keyframes menu-fade-out {
   to { opacity: 0; }
 }
 
-@keyframes menu-drawer-in {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
+@keyframes menu-rise {
+  from { transform: translateY(100%); }
 }
 
-@keyframes menu-drawer-out {
-  from { transform: translateX(0); }
-  to { transform: translateX(100%); }
+@keyframes menu-sink {
+  to { transform: translateY(100%); }
 }
-
-.menu-overlay[data-state="open"] { animation: menu-overlay-in 0.2s ease-out; }
-.menu-overlay[data-state="closed"] { animation: menu-overlay-out 0.15s ease-in; }
-.menu-drawer[data-state="open"] { animation: menu-drawer-in 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
-.menu-drawer[data-state="closed"] { animation: menu-drawer-out 0.2s ease-in; }
 
 @media (prefers-reduced-motion: reduce) {
   .menu-overlay[data-state],
-  .menu-drawer[data-state] {
+  .menu-sheet[data-state] {
     animation-duration: 0.01ms;
+  }
+
+  .nav-link::after {
+    transition: none;
   }
 }
 </style>

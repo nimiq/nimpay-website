@@ -1,193 +1,155 @@
 ---
 name: Nimiq Pay
-description: Nimiq Pay landing + mini-apps catalog — a sunny storefront where yellow sells the app and every mini app keeps its own gradient voice.
+description: Nimiq Pay website and mini app catalog. One design taken from the Mini App Catalog in the Nimiq Pay app, with a navy hero, a light sheet over it and sky blue actions.
 colors:
+  catalog-navy: "#1f2348"
   brand-navy: "#20234b"
   brand-ink: "#151620"
   brand-yellow: "#ffc72c"
   brand-yellow-deep: "#f2b600"
-  brand-blue: "#147af3"
-  app-bg-light: "#f6f7f9"
-  app-bg-dark: "#11142d"
-  mist: "#f4f4f8"
+  sky: "light-dark(#03659f, #62bdf5)"
+  sky-fill: "#0478bb"
+  sky-gradient: "radial-gradient(#265dd7, #0478bb)"
+  heart: "#ff6b3d"
+  form-error: "light-dark(#c22d1c, #ff9b8d)"
+  app-bg: "light-dark(#f6f7f9, #11142d)"
   gold-gradient: "var(--colors-gold-gradient) (nimiq-css)"
-  evm-indigo: "#3451d1"
-  evm-periwinkle: "#4d66de"
-  chip-blue-bg: "light-dark(#eaf3ff, rgb(20 122 243 / 0.18))"
-  chip-blue-text: "light-dark(#1769e0, #8ec2ff)"
-  catalog-navy: "#1f2348"
-  catalog-sky: "light-dark(#03659f, #62bdf5)"
-  catalog-sky-gradient: "radial-gradient(#265dd7, #0478bb)"
+  evm-gradient: "var(--colors-evm-gradient) (#3451d1 to #4d66de)"
 typography:
   display:
     fontFamily: "Mulish, system-ui, sans-serif"
-    fontSize: "42px / 58–66px (lg)"
-    fontWeight: 900
-    lineHeight: 1.02
+    fontSize: "36px / clamp(40px, 4vw, 60px) (lg)"
+    fontWeight: 800
+    lineHeight: 1–1.05
     letterSpacing: "-0.02em"
-  headline:
+  section:
     fontFamily: "Mulish, system-ui, sans-serif"
-    fontSize: "34px / 48–72px (sm+)"
-    fontWeight: 900
-    lineHeight: 0.95–1
-    letterSpacing: "-0.02em to -0.03em"
-  title:
-    fontFamily: "Mulish, system-ui, sans-serif"
-    fontSize: "18–30px"
-    fontWeight: 900
-    lineHeight: 1.05–1.25
+    fontSize: "20px / 28px (lg)"
+    fontWeight: 800
+    lineHeight: 1.25
+    letterSpacing: "-0.01em"
   body:
     fontFamily: "Mulish, system-ui, sans-serif"
-    fontSize: "15–18px"
+    fontSize: "15–17px"
     fontWeight: 400
-    lineHeight: 1.45–1.65
+    lineHeight: 1.5–1.7
   label:
     fontFamily: "Mulish, system-ui, sans-serif"
-    fontSize: "10–11px"
-    fontWeight: 800
-    letterSpacing: "0.1–0.16em"
+    fontSize: "11–13px"
+    fontWeight: 700–800
 rounded:
   control: "10px"
-  logo-tile: "14px"
-  input: "16px (1rem, .mock-input & rounded-2xl buttons)"
-  card: "28px"
-  panel: "32px"
-  hero-panel: "40px"
-  full: "9999px"
+  icon: "16px (56px app icons), 24px (hero icons)"
+  field: "16px"
+  art: "18px"
+  sheet: "28px"
+  pill: "9999px"
 spacing:
-  xs: "6px"
-  sm: "10px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
-  section: "56px+ (gap-14 to gap-20)"
+  gutter: "20px / 32px (sm) / centered 1216px column"
+  section: "36px / 72px (lg)"
 components:
-  cta-primary:
-    background: "var(--brand-navy)"
+  btn-primary:
+    background: "var(--catalog-sky-gradient)"
     textColor: "#ffffff"
-    rounded: "16px (rounded-2xl)"
-    shadow: "type-tinted glow (theme.ctaShadow)"
-  cta-yellow:
-    background: "var(--brand-yellow)"
-    textColor: "var(--brand-navy)"
-    rounded: "16px"
-  store-button:
-    background: "#000000 (light) + subtle white border (dark)"
-    textColor: "#ffffff"
-    rounded: "12px (rounded-xl)"
-    height: "44–56px"
-  card:
+    rounded: "full"
+    height: "52px"
+  btn-quiet:
+    background: "var(--surface-3)"
+    textColor: "var(--catalog-sky)"
+    rounded: "full"
+    height: "44px"
+  icon-button:
+    background: "var(--surface-3)"
+    textColor: "var(--heading-contrast)"
+    rounded: "full"
+    size: "44px"
+  form-control:
     background: "var(--surface-1)"
-    border: "1px var(--border-subtle)"
-    rounded: "28px"
-    shadow: "var(--card-shadow)"
-  featured-card:
-    background: "app-type gradient + HexField + bottom scrim"
-    textColor: "#ffffff over scrim; white/92 chip with navy text"
-    rounded: "32px"
-  type-badge:
-    background: "app-type gradient (gold / EVM indigo)"
-    textColor: "#ffffff"
-    rounded: "full"
-  chip:
-    background: "var(--chip-blue-bg)"
-    textColor: "var(--chip-blue-text)"
-    rounded: "full"
+    border: "2px var(--border-default), var(--catalog-sky) on focus"
+    rounded: "16px"
+    height: "52px"
 ---
 
 # Design System: Nimiq Pay
 
 ## 1. Overview
 
-**Creative North Star: "The Sunny Storefront"**
+Every page follows the Mini App Catalog in the Nimiq Pay app (Figma "Nimiq Pay My apps & Explore flow"): a navy hero with the page's subject, then a light sheet pulled over it that holds the content. The website should feel like the app opened in a browser.
 
-One site, two registers. The **landing** sells Nimiq Pay with the brand's own voice: big black-weight Mulish headlines, Nimiq-yellow hero and download panels, navy ink, and real app screenshots in phone frames. The **mini-apps catalog** is the store inside it: near-neutral chrome (white / deep navy-blue, alpha-tint surfaces) where each mini app keeps its own gradient identity (gold for Nimiq, indigo for EVM). Yellow sells the app; the gradients sell the apps.
-
-**Key Characteristics:**
-- Dual-theme via CSS `light-dark()` on every token in `app.vue` — **the only theme mechanism**. UnoCSS `dark:` variants do NOT work here (theme is `data-theme` + `color-scheme`, no `.dark` class); never use them.
-- Brand yellow is a surface color (hero panel, download panel, marquee bands, CTAs) and always carries **navy ink text** — never white on yellow.
-- Saturated mini-app gradients (gold / EVM indigo) appear only on type-coded elements: featured cards, type badges, asset chips, CTA glow.
-- Springy motion (motion-v) under a global `MotionConfig reduced-motion="user"` in `app.vue`.
+- **Navy** is the stage. Heroes, art cards and frosted bars use `--catalog-navy` with white text in both themes.
+- **Sky** is for actions. Filled for the one main action of a view, tinted everywhere else.
+- **Yellow** belongs to Nimiq Pay itself: the phone stage in the landing hero, one feature tile, the download panel and small hexagons. Text on yellow is navy.
+- **Artwork** from the mini apps brings the rest of the color.
 
 ## 2. Colors
 
-### Primary
-- **Brand Yellow** (`--brand-yellow` #ffc72c → `--brand-yellow-deep` #f2b600, `--brand-yellow-gradient`): hero/download panels, marquee, primary "browse" CTA. Text on yellow is always `--brand-navy` (~9:1).
-- **Brand Navy** (`--brand-navy` #20234b): primary action color (Open in Wallet, Continue button), heading color in light theme, tip-card surface.
+All tokens live in `app.vue` and theme through CSS `light-dark()`. The theme is `data-theme` plus `color-scheme`, with no `.dark` class, so UnoCSS `dark:` utilities never apply.
 
-### Secondary
-- **Gold gradient** (`--colors-gold-gradient`, nimiq-css): Nimiq-type identity. The chain chips (type badge, filter switch, supported-assets) keep white text on the gradient — a deliberate brand choice, kept over strict AA.
-- **EVM indigo gradient** (`--colors-evm-gradient` #3451d1→#4d66de): EVM-type identity. Text on indigo is white.
-- **Brand Blue** (`--brand-blue` #147af3): feature-card tint, blue chips (`--chip-blue-bg/text`).
-
-### Neutrals
-All neutrals are `light-dark()` pairs in `app.vue:28-100`: `--app-bg`, `--surface-1/2/3`, `--surface-hover`, `--card-hover-bg`, `--border-subtle/default/strong`, `--text-primary/secondary/tertiary/label/muted/faint`, `--heading-contrast` (navy in light, mist in dark), `--dropdown-bg`, `--strip-bg`.
-
-### Named Rules
-**The Navy-on-Yellow Rule.** Yellow surfaces always carry navy ink text. White on yellow/gold is forbidden (≈1.8–2:1).
-
-**The Chain-Chip Rule.** Type-coded chips (type mark, supported-assets) wear the chain gradient (gold for Nimiq, indigo for EVM) with **white text**. This is a fixed brand identity — don't recolor it for contrast.
-
-**The light-dark() Rule.** Every color literal in a component must be theme-safe: either a `var(--…)` token or an inline `light-dark(light, dark)` pair. A bare hex without a dark partner breaks the dark theme. **Never use `dark:` utilities** — they silently no-op.
-
-**Heading colors are explicit.** nimiq-css preflight assigns headings their own color; on colored surfaces (navy/gold cards) always set `text-white` / ink explicitly on the h-element, not just on the parent.
+- **Every color is theme-safe:** a `var(--…)` token or an inline `light-dark(light, dark)` pair. Fixed colors are fine on surfaces that look the same in both themes, such as navy and yellow.
+- **Navy on yellow.** White on yellow or gold fails contrast.
+- **Chain chips keep white text** on the gold (Nimiq) or indigo (EVM) gradient. This is a brand choice and stays below AA on purpose.
+- **Set heading colors explicitly on colored surfaces.** The nimiq-css preflight gives headings their own color.
 
 ## 3. Typography
 
-**One family: Mulish** (system-ui fallback), weight-driven hierarchy (400 → 700 → 800 → 900). Fira Code only for URLs/source paths.
+One family, Mulish, with hierarchy from weight and size. Fira Code only for error codes.
 
-- **Display** (900, 42–66px, -0.02em, `text-balance`): page h1s.
-- **Headline** (900, 34–72px, -0.02 to -0.03em): section h2s.
-- **Title** (900, 18–30px): card and panel titles.
-- **Body** (400–600, 15–18px, 1.45–1.65): `--text-secondary` for supporting copy.
-- **Label** (800, 10–11px, 0.1–0.16em tracking, uppercase): chips, badges, field labels, `--text-label`.
+- **Page title:** 800, 36px, `clamp(40px, 4vw, 60px)` from 1024px. One per page, in the hero.
+- **Section title:** the `section-title` shortcut. 800, 20px, 28px from 1024px. The line under it is 14px or 16px in `--text-tertiary`.
+- **Values rows (landing):** the one oversized moment, 48 to 124px, filled and outlined.
+- **Body:** 15 to 17px, at most 72 characters a line.
 
-## 4. Elevation
+## 4. Layout
 
-Soft and generous: `--card-shadow` (22px/70px navy-tinted in light, black in dark) on white cards is the default. Colored glows appear under colored elements: yellow glow under the download panel and header mark, `--card-glow` (type-tinted) under featured cards, `theme.ctaShadow` under the Open-in-Wallet CTA. Catalog and detail pages use tighter navy shadows instead: `--catalog-card-shadow`, `--catalog-art-shadow` and `--catalog-row-shadow`.
+- **Gutter:** `--catalog-gutter` centers a 1216px column and falls back to 32px and 20px. The layout adds no padding, so heroes and rails reach the edges.
+- **`PageHero`:** navy, one large hexagon, optional round back button, title, line of text and a slot. `centered` for the open and error pages.
+- **`PageSheet`:** `--app-bg`, 28px top corners over the hero (`--catalog-sheet-overlap`), sections 36px or 72px apart.
+- **Two columns from 1024px** where a page has side information (app page, submit): content and a 340px sidebar.
 
 ## 5. Components
 
-Springs: stiffness 320–400, damping 18–26, via motion-v. Global reduced-motion handling in `app.vue`; CSS animations get their own `@media (prefers-reduced-motion)` blocks (see CatalogShelf, LandingFaq, marquees).
+Shared shortcuts are in `uno.config.ts`: `btn-primary`, `btn-quiet`, `icon-button`, `form-control`, `section-title`, `focus-ring`.
 
-- **Primary CTA on the deeplink page (Open in Wallet / Open in Nimiq Pay):** navy fill, white text, rounded-2xl, type-tinted glow, spring hover (scale 1.02, y -1) press (0.97). One per view.
-- **Store buttons:** black fill (`bg-[#000000]` — `bg-black` is not in the preset palette and silently fails), white text, subtle white border in dark theme; `onGradient` variant is white with ink text.
-- **Cards:** `--surface-1` + `--border-subtle` + `--card-shadow`, rounded-[28px]; hover = `--card-hover-bg` + border-default + spring lift.
-- **Panels:** rounded-[32px]; hero-scale panels rounded-[40px].
-- **Featured cards (landing):** type gradient + white HexField texture + bottom scrim `rgba(0,0,0,0.68→transparent)`; white text over the scrim, white/92 chip with navy text, white "Details" pill.
-- **Type badges:** `mark` is a 20px chain-gradient circle on the app icon corner; `dot` is for dense rows.
-- **Chips:** `--chip-blue-bg/text` for informational labels (preview, invite, feature labels).
-- **Inputs:** 16px radius, `--surface-2` fill, `--border-default`, placeholder `--text-tertiary`; focus = orange `focus-ring` (2px `--colors-orange-1100`, offset 2).
-- **Nav:** sticky blurred header, `min-h-11` links, yellow underline on active (`router-link-active`), springy logo mark.
-- **Disabled:** opacity 50–60 + `cursor-not-allowed` (mock submit flow).
+- **Header:** sticky, blurred, aligned to the gutter. A sky underline marks the current page. Below 640px the extra links move to a bottom sheet.
+- **Buttons:** always pills. One `btn-primary` per view. Store buttons are navy, or white on navy.
+- **Forms** (`components/forms/`): label above, hint and error below, 16px corners, sky border on focus. The success state replaces the form and takes focus.
+- **Cards:** `--surface-1` with a small navy shadow (`--catalog-row-shadow`, `--catalog-card-shadow`, `--catalog-art-shadow`). No borders around cards.
+- **Back arrow (`BackLink`):** returns to the previous page when that is where the arrow points, so the scroll position survives. Otherwise it is a normal link. App pages also return to the competition archive (`also-back-to`).
+- **Dividers:** 1px `--border-subtle` between rows.
 
-### Mini App Catalog
-Follows the Mini App Catalog in the Nimiq Pay app (Figma "Nimiq Pay My apps & Explore flow"). Components live in `components/catalog/`.
+### Mini App Catalog (`components/catalog/`)
 
-- **Hero:** full-bleed app art on `--catalog-navy`. From 1024px the art sits uncropped in a 16:9 frame over a blurred copy of itself, because submitted art carries its own text and comes in every ratio. Apps with art come before apps with only a logo.
-- **Light sheet:** content sits on `--app-bg`, pulled over the hero by `--catalog-sheet-overlap` (28px), which is also its top radius.
+- **Hero:** full-bleed app art. From 1024px the art sits uncropped in a 16:9 frame over a blurred copy of itself, because submitted art carries its own text and comes in every ratio. Apps with art come before apps with only a logo. The landing hero uses the same frame for the phones.
 - **Tab row:** Discover, Pay, Save, Earn, Other. White over the hero, frosted navy once it sticks under the header, `--app-bg` with a shadow once the hero is gone.
-- **Open button:** always a pill. `hero` and `bar` use `--catalog-sky-gradient`, rows use a `--surface-3` tint with `--catalog-sky` text, cards over art use white. Games say "Play".
-- **Shelves:** heading, optional "See all", rail with arrows on hover devices. Ranked cards carry an outlined number behind the art.
-- **App rows:** 56px icon, name, one line of text, Open. One, two or three columns.
-- **Detail page:** hero with icon, name and Open; then facts, screenshots, about, related apps and an Information list (a sidebar from 1024px). An Open bar slides in once the hero is gone.
+- **Open button:** `hero` and `bar` use `--catalog-sky-gradient`, rows use a `--surface-3` tint with `--catalog-sky` text, cards over art use white. Games say "Play".
+- **Shelves (`CatalogShelf`):** heading, optional "See all", rail with arrows on hover devices. The landing page and the competition winners use it too. Ranked cards carry an outlined number behind the art.
+- **App rows:** 56px icon, name, one line of text. One, two or three columns.
+- **App page:** hero with icon, name and Open; then facts, screenshots, about, related apps and an Information list. An Open bar slides in once the hero is gone.
 
-### Radius scale
-10 (controls) / 14 (logo tiles) / 16 (inputs, buttons, app icons) / 18 (catalog art cards) / 24 (small cards) / 28 (cards) / 32 (panels) / 40 (hero panels) / full (pills). No other values.
+## 6. Motion
 
-## 6. Do's and Don'ts
+Two curves: `cubic-bezier(0.2, 0, 0, 1)` for things that move on screen and `cubic-bezier(0.16, 1, 0.3, 1)` for things that arrive. 0.2s for hover, 0.3s for page fades, 0.42s for morphs, 0.5s for arrivals.
 
-### Do:
-- **Do** pair every new color with `light-dark()` and test both themes — `data-theme` + system fallback.
-- **Do** use `themeForType()` for anything type-coded (gradient, glow, ctaShadow); chain chips always use white text on the gradient.
-- **Do** keep the `focus-ring` shortcut on every focusable; use `-outline-offset-2` inside `overflow-hidden` containers (see LandingFaq).
-- **Do** keep one filled "open" CTA per view; Open buttons in rows and cards stay tinted or white.
-- **Do** apply the theme in standalone roots: `error.vue` must call `useTheme()` + `useHead({ htmlAttrs })` itself (it renders outside `app.vue`).
+- **Page changes** use the View Transitions API. Nuxt animates path changes; `plugins/view-transitions.client.ts` adds the direction and also animates query changes that open another view (tabs, lists, search, competition cycles).
+- **Going forward,** the new sheet rises over a cross-fade. Going back only cross-fades. A language change is a plain cross-fade between the two languages.
+- **Shared elements:** the art, icon and name of the card you pick morph into the app page and back. Call `select(id, surface)` on click and bind `vtStyle` (`useMiniAppViewTransition`). A `view-transition-name` must be unique on the page, so only the picked card gets one. Put the art name on the whole card when text sits over the art, so that text fades with it. Bars and buttons that float over the art have their own name and a higher `z-index` in `app.vue`.
+- **Theme:** the new theme opens as a circle from the switch.
+- **In-page swaps,** such as a form's success state or a category that removes the hero, go through `changeView('swap', update)`.
+- **Clicks during a transition** go to `<html>` in every browser. The plugin ends the transition, and repeats the click only inside a part marked `data-still`: tabs, back arrow and header buttons. A control that was somewhere else before the change does not get the click either. Never mark content that moves, since the click could open another app.
+- **reka-ui closing animations** need their own keyframes. Reversing the opening ones removes the element at once.
+- **Scroll-driven animation** (`animation-timeline: view()`) moves the landing phones, values rows and steps. Always behind `@supports`.
+- **Everything is visible without motion.** Animations start from the finished layout, and all of them stop under `prefers-reduced-motion`. motion-v follows the global `MotionConfig` in `app.vue`; CSS animations need their own media query.
 
-### Don't:
-- **Don't** use `dark:` UnoCSS variants — they never apply in this setup.
-- **Don't** use `bg-black`/palette color names that aren't in the nimiq-css/wind4 theme — use arbitrary hex (`bg-[#000000]`) or tokens.
-- **Don't** put white text on yellow or gold, or gray text on colored surfaces.
-- **Don't** introduce a second font family, gradient text, glassmorphism, or side-stripe borders.
-- **Don't** rely on inherited color for headings on colored cards — preflight overrides it; set the heading color explicitly.
-- **Don't** use empty `<span>`/`<p>` for decorative elements — nimiq-css preflight hides empty spans; use `<div>`.
+## 7. Do's and Don'ts
+
+### Do
+- Pair every new color with `light-dark()` and look at both themes.
+- Keep the `focus-ring` shortcut on every focusable element.
+- Keep content inside `<main class="clear-of-bars">`, so keyboard focus never lands behind the sticky bars.
+- Use `--catalog-gutter` for page edges.
+
+### Don't
+- Use `dark:` utilities, or palette names missing from the nimiq-css and wind4 themes (`bg-black`). They do nothing and give no error.
+- Use empty `<span>` or `<p>` for decoration. The nimiq-css preflight hides them; use `<div>`.
+- Add a second font family, gradient text or side-stripe borders.
+- Add `overflow: hidden` around scroll-driven elements. It creates a scroll container and stops the timeline; use `overflow: clip`.

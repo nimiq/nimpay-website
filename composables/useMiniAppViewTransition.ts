@@ -1,27 +1,23 @@
-export type MiniAppSurface = 'row' | 'featured'
-export type MiniAppVtElement = 'logo' | 'name'
+export type MiniAppSurface = 'hero' | 'rank' | 'wide' | 'cover' | 'row' | 'related' | 'winner' | 'detail'
+export type MiniAppVtElement = 'art' | 'logo' | 'name'
 
 // Shared-element view transitions: `view-transition-name` must be unique per
-// page, so the static pair names (miniapp-logo / miniapp-name) are applied to
-// exactly one element, chosen by which link the user clicked.
+// page, so only the card that was clicked and the page it opens carry a name.
 export function useMiniAppViewTransition() {
   const selected = useState<{ id: string, surface: MiniAppSurface } | null>('miniapp-vt-selected', () => null)
+  const nameOf = (el: MiniAppVtElement) => ({ viewTransitionName: `miniapp-${el}` })
 
   function select(id: string, surface: MiniAppSurface) {
     selected.value = { id, surface }
   }
 
-  // List elements: named only when this exact element was clicked
   function vtStyle(id: string, surface: MiniAppSurface, el: MiniAppVtElement) {
-    const isActive = selected.value?.id === id && selected.value.surface === surface
-    return isActive ? { viewTransitionName: `miniapp-${el}` } : undefined
+    return selected.value?.id === id && selected.value.surface === surface ? nameOf(el) : undefined
   }
 
-  // Detail header: named unless another app was just selected
   function vtDetailStyle(id: string, el: MiniAppVtElement) {
-    const isActive = selected.value === null || selected.value.id === id
-    return isActive ? { viewTransitionName: `miniapp-${el}` } : undefined
+    return selected.value?.id === id ? nameOf(el) : undefined
   }
 
-  return { select, vtStyle, vtDetailStyle }
+  return { selected, select, vtStyle, vtDetailStyle }
 }

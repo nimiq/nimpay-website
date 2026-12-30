@@ -7,22 +7,20 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section class="flex flex-col gap-8 w-full max-w-[860px] mx-auto">
-    <h2 class="m-0 text-[40px] sm:text-[56px] font-black tracking-[-0.025em] leading-[0.98] text-center text-balance text-[var(--text-primary)]">
+  <section class="grid items-start gap-3 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-22">
+    <h2 class="section-title lg:pt-4">
       {{ t('landing.faq.title') }}
     </h2>
-    <AccordionRoot type="single" collapsible class="rounded-[32px] bg-[var(--surface-1)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)] shadow-[var(--card-shadow)] overflow-hidden">
-      <AccordionItem v-for="key in FAQ_KEYS" :key="key" :value="key">
+    <AccordionRoot type="single" collapsible>
+      <AccordionItem v-for="key in FAQ_KEYS" :key="key" :value="key" class="border-b border-[var(--border-subtle)]">
         <AccordionHeader as="h3" class="m-0">
-          <AccordionTrigger class="faq-trigger flex w-full items-center justify-between gap-4 py-5 px-6 bg-transparent border-none cursor-pointer text-left text-base sm:text-lg font-black text-[var(--text-primary)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--colors-orange-1100)]">
+          <AccordionTrigger class="faq-trigger focus-ring">
             {{ t(`landing.faq.items.${key}.q`) }}
-            <svg viewBox="0 0 16 16" class="faq-chevron w-4 h-4 shrink-0 text-tertiary" aria-hidden="true">
-              <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <CatalogIcon name="down" class="faq-chevron text-xl text-tertiary" />
           </AccordionTrigger>
         </AccordionHeader>
         <AccordionContent class="faq-content overflow-hidden">
-          <p class="m-0 px-6 pb-5 text-[15px] sm:text-base text-secondary leading-[1.55]">
+          <p class="m-0 max-w-[68ch] pb-5 text-[15px] leading-relaxed text-secondary lg:text-base">
             {{ t(`landing.faq.items.${key}.a`) }}
           </p>
         </AccordionContent>
@@ -32,26 +30,59 @@ const { t } = useI18n()
 </template>
 
 <style scoped>
-.faq-chevron {
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+.faq-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--heading-contrast);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
 }
+
+.faq-trigger:hover {
+  color: var(--catalog-sky);
+}
+
+.faq-chevron {
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
 .faq-trigger[data-state='open'] .faq-chevron {
   transform: rotate(180deg);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-chevron {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .faq-content[data-state='open'] {
-    animation: faq-slide-down 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: faq-open 0.26s cubic-bezier(0.2, 0, 0, 1);
   }
+
   .faq-content[data-state='closed'] {
-    animation: faq-slide-up 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: faq-close 0.18s cubic-bezier(0.2, 0, 0, 1) forwards;
   }
 }
-@keyframes faq-slide-down {
-  from { height: 0; }
+
+@keyframes faq-open {
+  from { height: 0; opacity: 0; }
   to { height: var(--reka-accordion-content-height); }
 }
-@keyframes faq-slide-up {
+
+@keyframes faq-close {
   from { height: var(--reka-accordion-content-height); }
-  to { height: 0; }
+  to { height: 0; opacity: 0; }
 }
 </style>

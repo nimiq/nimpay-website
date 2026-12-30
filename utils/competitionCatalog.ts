@@ -73,12 +73,22 @@ export function findCompetitionApp(apps: CompetitionCatalogApp[], id: string) {
   return apps.find(app => app.id === id || app.submissions.some(submission => submission.id === id))
 }
 
+export interface CompetitionEntry {
+  id: string
+  appId: string
+  name: string
+  category: string
+  logo: string
+  award?: { title: string, art: string }
+}
+
 export function competitionIndex(apps: CompetitionCatalogApp[]) {
-  const cycles = new Map<string, { id: string, appId: string, name: string, category: string, award?: z.infer<typeof award> }[]>()
+  const cycles = new Map<string, CompetitionEntry[]>()
   for (const app of apps) {
-    for (const { id, cycle, name, category, award } of app.submissions) {
+    for (const { id, cycle, name, category, icon, thumbnail, award } of app.submissions) {
       const entries = cycles.get(cycle) ?? []
-      entries.push({ id, appId: app.id, name, category, award })
+      const logo = icon ?? app.logo
+      entries.push({ id, appId: app.id, name, category, logo, award: award && { title: award.title, art: app.media?.wide ?? thumbnail ?? logo } })
       cycles.set(cycle, entries)
     }
   }

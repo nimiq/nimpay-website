@@ -33,7 +33,7 @@ const nameParts = computed(() => {
         class="rounded-2xl bg-white outline outline-1 -outline-offset-1 outline-[var(--border-subtle)]" :class="large ? 'h-18 w-18' : 'h-14 w-14'"
         :style="logoStyle"
       />
-      <MiniAppTypeBadge v-if="type" :type="type" variant="mark" class="absolute -bottom-0.5 -right-0.5" />
+      <MiniAppTypeBadge v-if="type" :type="type" class="absolute -bottom-0.5 -right-0.5" />
     </div>
     <div class="flex min-w-0 flex-col">
       <strong class="truncate font-bold leading-snug text-[var(--heading-contrast)]" :class="large ? 'text-lg' : 'text-base'" :style="nameStyle">

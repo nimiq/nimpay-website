@@ -27,6 +27,7 @@
     "facts": {
       "free": "100% kostenlos",
       "selfCustodial": "Selbstverwahrung",
+      "instant": "Sofortige Bestätigung",
       "miniApps": "{count} Mini-Apps",
       "currencies": "NIM · USDT",
       "acceptance": "Bezahle per BTC Lightning & NAKA-Karte"
@@ -36,21 +37,18 @@
       "payments": {
         "title": "Schnelle Zahlungen zuerst",
         "body": "Nimiq Pay konzentriert sich ganz auf Zahlungen in der echten Welt. App öffnen, PAY drücken, QR-Code scannen — dein Kaffee ist bezahlt, bevor die Schlange weiterrückt.",
-        "label": "Schnelle Zahlungen zuerst",
         "cta": "Demo ausprobieren"
       },
       "currencies": {
         "title": "Dein Geld, deine Wahl",
         "body": "Halte und gib NIM oder USDT aus. Die App wählt bei jedem Bezahlvorgang das richtige Netzwerk — du musst nie über Chains nachdenken.",
         "alt": "Nimiq Pay Startbildschirm mit USDT-Guthaben",
-        "label": "Sofortige Bestätigung",
         "cta": "App herunterladen"
       },
       "rewards": {
         "title": "Nimiq- & EVM-Mini-Apps",
         "body": "Öffne Mini-Apps direkt in deiner Wallet — Spiele, Shops und Tools auf Nimiq und EVM-Chains.",
         "alt": "Mini-Apps-Entdeckungsansicht in Nimiq Pay",
-        "label": "Mini-Apps inklusive",
         "cta": "Mini-Apps entdecken"
       },
       "custody": {
@@ -77,14 +75,9 @@
         "title": "Entdecke Mini-Apps",
         "body": "Spiele, Shops und Tools auf Nimiq und EVM — direkt in der App."
       },
-      "label": "Schnelle Zahlungen zuerst",
-      "body": "Nimiq Pay ist auf Geschwindigkeit ausgelegt. Kein Navigieren durch komplexe Menüs oder Trading-Oberflächen. App öffnen, scannen, bestätigen.",
-      "goToStep": "Zu {step}",
-      "prev": "Vorheriger Schritt",
-      "next": "Nächster Schritt"
+      "body": "Nimiq Pay ist auf Geschwindigkeit ausgelegt. Kein Navigieren durch komplexe Menüs oder Trading-Oberflächen. App öffnen, scannen, bestätigen."
     },
     "miniapps": {
-      "eyebrow": "Mini-Apps",
       "title": "Ein App-Store in deiner Wallet",
       "body": "Spiele, Shops und Tools, die sich direkt in Nimiq Pay öffnen — live aus dem Community-Katalog geladen.",
       "browseAll": "Alle {count} Mini-Apps entdecken"
@@ -123,7 +116,6 @@
       "body": "Kostenlos, selbstverwahrend, in Minuten startklar."
     },
     "marquee": {
-      "label": "Unsere Grundwerte",
       "title": "Was macht Nimiq Pay aus?",
       "body": "Einfach, schnell und sicher. Wir haben ein Krypto-Bezahlerlebnis gebaut, das mit dem Tempo deines Lebens mithält.",
       "selfCustodial": "Selbstverwahrung",
@@ -134,7 +126,6 @@
       "scanPay": "Scannen und bezahlen"
     },
     "assets": {
-      "label": "Assets & Netzwerke",
       "title": "Dein Geld, deine Wahl",
       "body": "Gib natives NIM oder stabiles USDT aus. Nimiq Pay übernimmt das komplexe Netzwerk-Routing, damit du dich auf den Bezahlvorgang konzentrieren kannst.",
       "bestFor": "Ideal für",
@@ -274,8 +265,7 @@
     "typeLabel": "Nach Kettentyp filtern"
   },
   "card": {
-    "details": "Details",
-    "linkLabel": "{name} – {type} Mini-App"
+    "details": "Details"
   },
   "detail": {
     "back": "Alle Mini-Apps",
@@ -283,7 +273,6 @@
     "source": "Quellcode",
     "url": "Website",
     "report": "Diese App melden",
-    "directory": "Verzeichnis",
     "curated": "Kuratiert",
     "supportedAssets": "Unterstützte Assets",
     "network": "Netzwerk",
@@ -293,7 +282,6 @@
     "title": "Diese Mini-App melden",
     "description": "Melde einen schädlichen, irreführenden oder anstößigen Eintrag. Deine Meldung öffnet ein Issue zur Prüfung durch die Maintainer. Kein Konto nötig.",
     "choose": "Option auswählen",
-    "optional": "(optional)",
     "summaryPlaceholder": "Was stimmt mit diesem Eintrag nicht, und warum sollte er geprüft werden?",
     "contactPlaceholder": "name{'@'}beispiel.com",
     "submit": "Meldung senden",
@@ -341,7 +329,7 @@
   },
   "submit": {
     "media": {
-      "description": "Ausführliche Beschreibung (optional)",
+      "description": "Ausführliche Beschreibung",
       "cover": "Cover im Hochformat",
       "wide": "Cover im Querformat",
       "screenshots": "Screenshots",
