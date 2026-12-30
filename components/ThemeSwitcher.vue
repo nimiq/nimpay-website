@@ -8,19 +8,29 @@ const label = computed(() =>
   resolved.value === 'light' ? t('nav.themeLight') : t('nav.themeDark'),
 )
 const ariaLabel = computed(() => t('nav.themeToggle', { mode: label.value }))
+
+async function switchTheme({ currentTarget }: MouseEvent) {
+  const { left, top, width, height } = (currentTarget as HTMLElement).getBoundingClientRect()
+  const x = left + width / 2
+  const y = top + height / 2
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+
+  const transition = changeView('theme', () => {
+    toggle()
+    document.documentElement.dataset.theme = resolved.value
+  })
+  const isAnimating = await transition?.ready.then(() => true, () => false)
+  if (isAnimating) {
+    document.documentElement.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 500, easing: 'cubic-bezier(0.2, 0, 0, 1)', pseudoElement: '::view-transition-new(root)' },
+    )
+  }
+}
 </script>
 
 <template>
-  <motion.button
-    type="button"
-    class="inline-flex items-center justify-center w-11 h-11 rounded-[10px] border border-[var(--border-default)] bg-[var(--surface-1)] text-inherit cursor-pointer transition-colors duration-150 hover:bg-[var(--surface-3)] hover:border-[var(--border-strong)] focus-ring"
-    :aria-label="ariaLabel"
-    :title="label"
-    :while-hover="{ y: -1 }"
-    :while-press="{ scale: 0.92 }"
-    :transition="{ type: 'spring', stiffness: 380, damping: 22 }"
-    @click="toggle"
-  >
+  <button type="button" class="icon-button focus-ring" :aria-label="ariaLabel" :title="label" @click="switchTheme">
     <AnimatePresence mode="popLayout" :initial="false">
       <motion.span
         :key="resolved"
@@ -61,5 +71,5 @@ const ariaLabel = computed(() => t('nav.themeToggle', { mode: label.value }))
         </svg>
       </motion.span>
     </AnimatePresence>
-  </motion.button>
+  </button>
 </template>

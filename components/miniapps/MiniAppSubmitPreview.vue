@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import type { MiniAppCategory, MiniAppType } from '~/utils/miniApps'
+import type { MiniAppType } from '~/utils/miniApps'
 
 const props = defineProps<{
   logo: string
   url: string
   name: string
   type: MiniAppType | null
-  category: MiniAppCategory | null
   description: string
-  developer: string | null
 }>()
 
 const { t } = useI18n()
@@ -17,18 +15,12 @@ const displayDescription = computed(() => props.description || t('submit.preview
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
-    <p class="self-start m-0 px-3 py-1.5 rounded-full bg-[var(--chip-blue-bg)] text-[var(--chip-blue-text)] text-[11px] font-extrabold uppercase tracking-[0.12em]">
+  <section class="flex flex-col gap-3">
+    <h2 class="m-0 text-xl font-extrabold tracking-[-0.01em] text-[var(--heading-contrast)]">
       {{ t('submit.previewLabel') }}
-    </p>
-    <MiniAppCardSurface
-      :logo="logo"
-      :url="url"
-      :name="displayName"
-      :type="type"
-      :category="category"
-      :description="displayDescription"
-      :developer="developer"
-    />
-  </div>
+    </h2>
+    <div class="rounded-2xl bg-[var(--surface-1)] p-3.5 shadow-[var(--catalog-row-shadow)]">
+      <MiniAppSummary :logo="logo" :url="url" :name="displayName" :type="type" :subtitle="displayDescription" />
+    </div>
+  </section>
 </template>

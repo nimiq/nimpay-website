@@ -1,8 +1,7 @@
 <script setup lang="ts">
 // Per mini-app OG card. 1200x630, Satori CSS subset (flexbox + inline hardcoded
 // hex). The Nimiq mark is always gold; the type badge carries the app's own
-// gradient identity. Named Og* to avoid colliding with
-// components/miniapps/MiniAppCard.vue (components register without path prefix).
+// gradient identity.
 import { getFaviconUrl } from '~~/utils/deeplink'
 import { ARROW_PATH, gradientForType, NIMIQ_HEX } from './_brand'
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 
-import { buildAndroidIntentUrl, buildIosCustomSchemeUrl, buildOpenPath, parseOpenPath } from '../utils/deeplink.ts'
+import { buildAndroidIntentUrl, buildIosCustomSchemeUrl, buildOpenPath, isWithinSite, parseOpenPath } from '../utils/deeplink.ts'
 
 // Mirrors handleDeepLink + normalizeMiniAppUrl in nimiq-pay-app src/lib/deep-link.ts.
 function appMiniAppUrl(link: string): string | undefined {
@@ -53,3 +53,8 @@ assert.equal(
   buildAndroidIntentUrl(buildOpenPath('https://app.uniswap.org'), 'nimpay.app'),
   `intent://nimpay.app/miniapps/open/app.uniswap.org#Intent;scheme=https;package=com.nimiq.pay;S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/apps/details?id=com.nimiq.pay')};end`,
 )
+
+assert.equal(isWithinSite('https://www.app.example/invite?x=1', 'https://app.example'), true)
+assert.equal(isWithinSite('https://dev.github.io/game?x=1', 'https://dev.github.io/game/'), true)
+assert.equal(isWithinSite('https://dev.github.io/game-two/', 'https://dev.github.io/game/'), false)
+assert.equal(isWithinSite('https://other.example/game/', 'https://dev.github.io/game/'), false)

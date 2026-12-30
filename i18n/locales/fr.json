@@ -27,6 +27,7 @@
     "facts": {
       "free": "100 % gratuit",
       "selfCustodial": "Auto-conservation",
+      "instant": "Confirmation instantanée",
       "miniApps": "{count} mini-apps",
       "currencies": "NIM · USDT",
       "acceptance": "Payez via BTC Lightning et la carte NAKA"
@@ -36,21 +37,18 @@
       "payments": {
         "title": "Les paiements rapides d'abord",
         "body": "Nimiq Pay est entièrement dédiée aux paiements du monde réel. Ouvrez l'app, appuyez sur PAY, scannez un code QR : votre café est payé avant que la file n'avance.",
-        "label": "Les paiements rapides d'abord",
         "cta": "Essayer la démo"
       },
       "currencies": {
         "title": "Votre argent, votre choix",
         "body": "Détenez et dépensez des NIM ou de l'USDT. L'app choisit le bon réseau à chaque paiement, vous ne pensez jamais aux blockchains.",
         "alt": "Écran d'accueil de Nimiq Pay affichant un solde en USDT",
-        "label": "Confirmation instantanée",
         "cta": "Télécharger l'app"
       },
       "rewards": {
         "title": "Mini-apps Nimiq et EVM",
         "body": "Ouvrez des mini-apps directement dans votre portefeuille — jeux, boutiques et outils construits sur Nimiq et les chaînes EVM.",
         "alt": "Volet de découverte des mini-apps dans Nimiq Pay",
-        "label": "Mini-apps incluses",
         "cta": "Parcourir les mini-apps"
       },
       "custody": {
@@ -77,14 +75,9 @@
         "title": "Explorez les mini-apps",
         "body": "Jeux, boutiques et outils sur Nimiq et EVM — directement dans l'app."
       },
-      "label": "Les paiements rapides d'abord",
-      "body": "Nimiq Pay est conçue pour la vitesse. Pas de menus complexes ni d'interfaces de trading : ouvrez l'app, scannez et confirmez.",
-      "goToStep": "Aller à {step}",
-      "prev": "Étape précédente",
-      "next": "Étape suivante"
+      "body": "Nimiq Pay est conçue pour la vitesse. Pas de menus complexes ni d'interfaces de trading : ouvrez l'app, scannez et confirmez."
     },
     "miniapps": {
-      "eyebrow": "Mini-apps",
       "title": "Un app store dans votre portefeuille",
       "body": "Des jeux, boutiques et outils qui s'ouvrent directement dans Nimiq Pay — récupérés en direct depuis le catalogue communautaire.",
       "browseAll": "Parcourir les {count} mini-apps"
@@ -123,7 +116,6 @@
       "body": "Gratuit, en auto-conservation, prêt en quelques minutes."
     },
     "marquee": {
-      "label": "Nos valeurs fondamentales",
       "title": "Qu'est-ce qui définit Nimiq Pay ?",
       "body": "Simple, rapide et sécurisée. Nous avons créé une expérience de paiement crypto qui avance au rythme de votre vie.",
       "selfCustodial": "Auto-conservation",
@@ -134,7 +126,6 @@
       "scanPay": "Scannez et payez"
     },
     "assets": {
-      "label": "Actifs et réseaux",
       "title": "Votre argent, votre choix",
       "body": "Dépensez du NIM natif ou de l'USDT stable. Nimiq Pay gère la complexité du routage réseau pour que vous puissiez vous concentrer sur le paiement.",
       "bestFor": "Idéal pour",
@@ -161,34 +152,99 @@
     }
   },
   "home": {
-    "eyebrow": "Écosystème de Mini Apps",
     "title": "Un app store dans votre portefeuille",
-    "subtitle": "Explorez un monde de jeux, d'outils et de services créés par la communauté. Accédez à Nimiq et aux chaînes EVM directement dans Nimiq Pay.",
     "metaDescription": "Parcourez les mini-apps Nimiq Pay : jeux natifs Nimiq, dapps EVM et plus encore. Ouvrez chacune directement dans l’app Nimiq Pay.",
-    "empty": "Aucune mini-app ne correspond à votre filtre.",
-    "featured": {
-      "title": "À la une",
-      "subtitle": "Sélection à essayer en premier"
-    },
     "stats": {
       "total": "Total",
       "nimiq": "Sur Nimiq",
       "evm": "Sur EVM"
     },
     "emptyFor": "Aucun résultat pour « {query} ».",
-    "clearFilters": "Effacer la recherche et les filtres",
-    "allApps": "Toutes les mini apps",
-    "available": "{count}+ apps disponibles",
-    "updated": "Mis à jour chaque jour",
-    "noResultsTitle": "Aucune app trouvée pour cette recherche",
-    "browseAll": "Parcourir toutes les apps",
-    "suggestedCategories": "Catégories suggérées",
+    "clearFilters": "Effacer la recherche et les filtres"
+  },
+  "catalog": {
+    "title": "Catalogue de Mini Apps",
+    "discover": "Découvrir",
+    "groups": {
+      "pay": "Payer",
+      "save": "Épargner",
+      "earn": "Gagner",
+      "other": "Autres apps"
+    },
+    "otherTab": "Autres",
+    "picks": "Notre sélection",
+    "trending": "Tendances",
+    "trendingIn": "Tendances : {group}",
+    "featuredIn": "En vedette : {group}",
+    "seeAll": "Voir tout",
+    "seeGroup": "Voir {group}",
+    "money": "Faites travailler votre argent",
+    "moneySub": "Gagnez des récompenses et épargnez avec NIM",
+    "playEarn": "Jouez et gagnez des NIM",
+    "collections": "Collections",
+    "collectionsSub": "Sélectionnées par l'équipe Nimiq",
+    "collection": "Collection",
+    "appCount": "{count} app | {count} apps",
+    "newThisWeek": "Nouveautés de la semaine",
+    "recentlyAdded": "Ajoutées récemment",
+    "browse": "Parcourir par catégorie",
+    "allApps": "Toutes les apps",
+    "allIn": "Toutes les apps : {group}",
+    "allOther": "Toutes les autres apps",
+    "all": "Toutes",
+    "sort": "Trier",
+    "filter": "Filtrer",
+    "removeFilter": "Retirer le filtre : {name}",
+    "sorts": {
+      "featured": "En vedette",
+      "trending": "Tendances",
+      "opens": "Les plus ouvertes",
+      "new": "Les plus récentes",
+      "saves": "Les plus ajoutées",
+      "name": "De A à Z"
+    },
+    "search": "Rechercher",
+    "searchPlaceholder": "Rechercher ou saisir l'URL d'une app",
+    "cancel": "Annuler",
+    "clear": "Effacer",
+    "recentSearches": "Recherches récentes",
+    "trySearching": "Essayez de rechercher",
     "suggestions": {
-      "shopping": "Shopping",
-      "utility": "Utilitaires",
-      "gaming": "Jeux",
-      "finance": "Finance"
-    }
+      "giftCards": "cartes cadeaux",
+      "staking": "staking",
+      "bills": "factures",
+      "swap": "échange"
+    },
+    "popular": "Populaires",
+    "types": "Types d'apps",
+    "topResult": "Meilleur résultat",
+    "apps": "Apps",
+    "none": "Aucune app trouvée.",
+    "noneIn": "Aucune app {group} pour « {query} »",
+    "elsewhere": "{count} app correspond dans d'autres catégories. | {count} apps correspondent dans d'autres catégories.",
+    "showAll": "Afficher les {count}",
+    "moreTitle": "Vous cherchez autre chose ?",
+    "moreBody": "Recherchez ou collez le lien d'une app web pour l'ouvrir dans Nimiq Pay.",
+    "open": "Ouvrir",
+    "play": "Jouer",
+    "openNamed": "Ouvrir {name}",
+    "playNamed": "Jouer à {name}",
+    "aboutNamed": "À propos de {name}",
+    "keeps": "{count} personne l'a dans Mes Apps | {count} personnes l'ont dans Mes Apps",
+    "back": "Retour",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pause": "Mettre le diaporama en pause",
+    "resume": "Reprendre le diaporama",
+    "share": "Partager",
+    "linkCopied": "Lien copié",
+    "about": "À propos",
+    "readMore": "Lire la suite",
+    "related": "Vous aimerez aussi",
+    "information": "Informations",
+    "developer": "Développeur",
+    "team": "Équipe",
+    "payWith": "Payer avec"
   },
   "categories": {
     "Games": "Jeux",
@@ -205,41 +261,27 @@
     "On-chain services": "Services on-chain"
   },
   "filter": {
-    "all": "Toutes",
-    "nimiq": "Nimiq",
-    "evm": "EVM",
     "searchLabel": "Rechercher des mini-apps",
-    "searchPlaceholder": "Recherchez par nom, catégorie, description, développeur…",
-    "typeLabel": "Filtrer par type de chaîne",
-    "categoryLabel": "Filtrer par catégorie",
-    "allCategories": "Toutes les catégories",
-    "count": "Affichage de {visible} sur {total}"
+    "typeLabel": "Filtrer par type de chaîne"
   },
   "card": {
-    "details": "Détails",
-    "linkLabel": "{name} – mini app {type}"
+    "details": "Détails"
   },
   "detail": {
     "back": "Toutes les mini-apps",
-    "by": "par {developer}",
     "about": "À propos",
     "source": "Code source",
     "url": "Site web",
-    "related": "Plus de mini-apps",
     "report": "Signaler cette app",
-    "directory": "Annuaire",
     "curated": "Sélectionnée",
-    "aboutNamed": "À propos de {name}",
     "supportedAssets": "Actifs pris en charge",
     "network": "Réseau",
-    "category": "Catégorie",
-    "viewAll": "Voir toutes les apps"
+    "category": "Catégorie"
   },
   "report": {
     "title": "Signaler cette Mini-App",
     "description": "Signalez une annonce malveillante, trompeuse ou offensante. Votre signalement ouvre un ticket pour les mainteneurs. Aucun compte requis.",
     "choose": "Sélectionnez une option",
-    "optional": "(facultatif)",
     "summaryPlaceholder": "Quel est le problème avec cette annonce, et pourquoi devrait-elle être examinée ?",
     "contactPlaceholder": "nom{'@'}exemple.com",
     "submit": "Envoyer le signalement",
@@ -266,7 +308,6 @@
     "unlisted": "Cette app ne figure pas encore dans l'annuaire, Nimiq ne l'a donc pas vérifiée."
   },
   "cta": {
-    "openInPay": "Ouvrir dans Nimiq Pay",
     "installIOS": "Installer sur iOS",
     "installAndroid": "Installer sur Android",
     "continueInBrowser": "Continuer dans le navigateur",
@@ -288,7 +329,7 @@
   },
   "submit": {
     "media": {
-      "description": "Description complète (facultative)",
+      "description": "Description complète",
       "cover": "Couverture verticale",
       "wide": "Couverture horizontale",
       "screenshots": "Captures d'écran",

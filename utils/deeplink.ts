@@ -93,11 +93,16 @@ export function hostOf(url: string): string | null {
   catch { return null }
 }
 
-/** Builds the pretty `/miniapps/open/{host}[/path][?qs]` path for a mini-app URL. */
+export function isWithinSite(url: string, siteUrl: string): boolean {
+  const root = new URL(siteUrl).pathname.replace(/\/$/, '')
+  return hostOf(url) === hostOf(siteUrl) && `${new URL(url).pathname}/`.startsWith(`${root}/`)
+}
+
+/** Builds the pretty `/miniapps/open/{host}[/path][?qs][#hash]` path for a mini-app URL. */
 export function buildOpenPath(targetUrl: string): string {
   const u = new URL(targetUrl)
   const path = u.pathname === '/' ? '' : u.pathname
-  return `/miniapps/open/${u.host}${path}${u.search}`
+  return `/miniapps/open/${u.host}${path}${u.search}${u.hash}`
 }
 
 export function getFaviconUrl(url: string, size = 128): string {

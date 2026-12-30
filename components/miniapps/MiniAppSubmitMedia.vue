@@ -2,13 +2,18 @@
 import type { MiniAppMedia, MiniAppMediaSlot } from '~~/shared/miniAppMedia'
 import { MAX_IMAGE_BYTES, MAX_MEDIA_DESCRIPTION, MAX_SCREENSHOTS, MINI_APP_MEDIA_DIMENSIONS, miniAppImageExtension } from '~~/shared/miniAppMedia'
 
-defineProps<{ fieldClass: string, labelClass: string, disabled: boolean }>()
+defineProps<{ disabled: boolean }>()
 const media = defineModel<MiniAppMedia>({ required: true })
 const pending = defineModel<boolean>('pending', { required: true })
 const { t } = useI18n()
 const slots = Object.keys(MINI_APP_MEDIA_DIMENSIONS) as MiniAppMediaSlot[]
 const names = reactive<Record<MiniAppMediaSlot, string[]>>({ cover: [], wide: [], screenshots: [] })
 const errors = reactive<Record<MiniAppMediaSlot, string>>({ cover: '', wide: '', screenshots: '' })
+
+function hintFor(slot: MiniAppMediaSlot) {
+  const format = t('submit.media.format', MINI_APP_MEDIA_DIMENSIONS[slot])
+  return slot === 'screenshots' ? `${format} ${t('submit.media.upTo', { count: MAX_SCREENSHOTS })}` : format
+}
 
 function encodeImage(file: File) {
   return new Promise<string>((resolve, reject) => {
@@ -63,32 +68,20 @@ function removeImages(slot: MiniAppMediaSlot) {
 </script>
 
 <template>
-  <div class="flex flex-col gap-5">
-    <div class="flex flex-col gap-2">
-      <label for="submit-full-description" :class="labelClass">
-        {{ t('submit.media.description') }}
-      </label>
+  <div class="flex flex-col gap-6">
+    <FormField id="submit-full-description" :label="t('submit.media.description')" optional>
       <textarea
         id="submit-full-description"
         :value="media.description"
         :maxlength="MAX_MEDIA_DESCRIPTION"
         :disabled="disabled"
         rows="4"
-        class="resize-y" :class="[fieldClass]"
+        class="form-control resize-y"
         @input="media = { ...media, description: ($event.target as HTMLTextAreaElement).value }"
       />
-    </div>
+    </FormField>
 
-    <div v-for="slot in slots" :key="slot" class="min-w-0 flex flex-col gap-2">
-      <label :for="`submit-${slot}`" :class="labelClass">
-        {{ t(`submit.media.${slot}`) }}
-      </label>
-      <p :id="`submit-${slot}-hint`" class="m-0 text-xs text-tertiary">
-        {{ t('submit.media.format', MINI_APP_MEDIA_DIMENSIONS[slot]) }}
-        <template v-if="slot === 'screenshots'">
-          {{ t('submit.media.upTo', { count: MAX_SCREENSHOTS }) }}
-        </template>
-      </p>
+    <FormField v-for="slot in slots" :id="`submit-${slot}`" :key="slot" :label="t(`submit.media.${slot}`)" :hint="hintFor(slot)" :error="errors[slot]">
       <input
         :id="`submit-${slot}`"
         type="file"
@@ -96,18 +89,15 @@ function removeImages(slot: MiniAppMediaSlot) {
         :multiple="slot === 'screenshots'"
         :disabled="pending || disabled"
         :aria-describedby="`submit-${slot}-hint`"
-        class="w-full text-sm text-secondary file:mr-3 file:rounded-xl file:border-0 file:bg-[var(--surface-2)] file:px-3 file:py-2 file:text-inherit file:font-bold focus-ring"
+        class="w-full rounded-full text-sm text-secondary file:mr-3 file:h-11 file:cursor-pointer file:rounded-full file:border-0 file:bg-[var(--surface-3)] file:px-5 file:text-[15px] file:text-[var(--catalog-sky)] file:font-bold focus-ring"
         @change="selectImages(slot, $event)"
       >
-      <div v-if="names[slot].length" class="flex flex-wrap items-center gap-3 text-xs">
+      <div v-if="names[slot].length" class="flex flex-wrap items-center gap-3 text-sm">
         <span class="min-w-0 break-all text-secondary">{{ names[slot].join(', ') }}</span>
-        <button type="button" class="border-none bg-transparent p-0 text-xs text-tertiary cursor-pointer focus-ring" :disabled="pending || disabled" @click="removeImages(slot)">
+        <button type="button" class="cursor-pointer rounded border-none bg-transparent p-0 text-sm font-bold text-[var(--catalog-sky)] hover:underline focus-ring" :disabled="pending || disabled" @click="removeImages(slot)">
           {{ t('submit.upload.remove') }}
         </button>
       </div>
-      <p v-if="errors[slot]" role="alert" class="m-0 text-sm text-[var(--colors-red,#d94432)]">
-        {{ errors[slot] }}
-      </p>
-    </div>
+    </FormField>
   </div>
 </template>

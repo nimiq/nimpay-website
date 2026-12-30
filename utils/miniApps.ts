@@ -29,6 +29,7 @@ export function isMiniAppType(value: unknown): value is MiniAppType {
 export interface FilterableMiniApp {
   name: string
   description: string
+  tagline?: string
   developer: string | null
   type: MiniAppType | null
   category: MiniAppCategory | null
@@ -54,6 +55,6 @@ export function matchesMiniAppFilters(
   if (!query)
     return true
 
-  return [app.name, app.description, app.developer ?? '', app.category ? categoryLabel(app.category) : '']
+  return [app.name, app.description, app.tagline ?? '', app.developer ?? '', app.category ? categoryLabel(app.category) : '']
     .some(value => value.toLowerCase().includes(query))
 }

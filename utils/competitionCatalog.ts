@@ -24,6 +24,8 @@ const submission = z.object({
   video: webUrl.nullable(),
   teamName: z.string().nullish(),
   teamMembers: z.array(z.string()),
+  xAccount: z.string().regex(/^\w{1,15}$/).nullish().catch(null),
+  submittedAt: z.iso.datetime().nullish().catch(null),
   award: award.optional(),
 })
 
@@ -38,6 +40,7 @@ const app = z.object({
   logo: z.string(),
   source: webUrl.nullable(),
   developer: z.string().nullable(),
+  featured: z.boolean().optional().catch(false),
   availability: z.enum(['listed', 'reachable', 'unavailable', 'unconfirmed']),
   media: z.object({
     description: z.string().optional(),
@@ -48,9 +51,17 @@ const app = z.object({
   submissions: z.array(submission),
 }).refine(app => app.availability !== 'reachable' || mediaUrl.safeParse(app.url).success)
 
+const collection = z.object({
+  id: z.string(),
+  title: z.string(),
+  description: z.string(),
+  apps: z.array(z.string()),
+})
+
 export const competitionCatalogSchema = z.object({
   version: z.literal(1),
   apps: z.array(app),
+  collections: z.array(collection).catch([]),
 })
 
 export type CompetitionCatalog = z.infer<typeof competitionCatalogSchema>
@@ -62,20 +73,27 @@ export function findCompetitionApp(apps: CompetitionCatalogApp[], id: string) {
   return apps.find(app => app.id === id || app.submissions.some(submission => submission.id === id))
 }
 
+export interface CompetitionEntry {
+  id: string
+  appId: string
+  name: string
+  category: string
+  logo: string
+  award?: { title: string, art: string }
+}
+
 export function competitionIndex(apps: CompetitionCatalogApp[]) {
-  const cycles = new Map<string, { id: string, appId: string, name: string, category: string, award?: z.infer<typeof award> }[]>()
+  const cycles = new Map<string, CompetitionEntry[]>()
   for (const app of apps) {
-    for (const { id, cycle, name, category, award } of app.submissions) {
+    for (const { id, cycle, name, category, icon, thumbnail, award } of app.submissions) {
       const entries = cycles.get(cycle) ?? []
-      entries.push({ id, appId: app.id, name, category, award })
+      const logo = icon ?? app.logo
+      entries.push({ id, appId: app.id, name, category, logo, award: award && { title: award.title, art: app.media?.wide ?? thumbnail ?? logo } })
       cycles.set(cycle, entries)
     }
   }
 
   return {
-    apps: apps.filter(app => app.availability === 'reachable').map(({ id, type, category, name, url, logo, description, developer }) => ({
-      id, type, category, name, url, logo, description, developer,
-    })),
     cycles: [...cycles].map(([cycle, entries]) => ({
       cycle,
       entries: entries.sort((a, b) => Number(!!b.award) - Number(!!a.award) || a.name.localeCompare(b.name, 'en')),

@@ -1,54 +1,40 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{
+defineProps<{
   src: string
   alt: string
   width: number
   height: number
-  /** Eager-load with high fetch priority (hero LCP image). */
-  priority?: boolean
-  bezelRadius?: string
-  screenRadius?: string
-  bezelPadding?: string
-}>(), {
-  priority: false,
-  bezelRadius: '48px',
-  screenRadius: '38px',
-  bezelPadding: '10px',
-})
-
-const phoneStyle = computed<Record<string, string>>(() => ({
-  '--phone-bezel-radius': props.bezelRadius,
-  '--phone-screen-radius': props.screenRadius,
-  '--phone-bezel-padding': props.bezelPadding,
-}))
+  eager?: boolean
+}>()
 </script>
 
 <template>
-  <div class="phone-bezel border border-[var(--border-strong)]" :style="phoneStyle">
-    <div class="phone-screen relative overflow-hidden">
-      <img
-        :src="src"
-        :alt="alt"
-        :width="width"
-        :height="height"
-        class="block w-full h-auto"
-        :loading="priority ? 'eager' : 'lazy'"
-        :fetchpriority="priority ? 'high' : undefined"
-        :decoding="priority ? undefined : 'async'"
-      >
-      <slot />
-    </div>
+  <div class="phone">
+    <img
+      :src="src"
+      :alt="alt"
+      :width="width"
+      :height="height"
+      class="screen"
+      :loading="eager ? 'eager' : 'lazy'"
+      :decoding="eager ? undefined : 'async'"
+    >
   </div>
 </template>
 
 <style scoped>
-.phone-bezel {
-  background: light-dark(#0c0f24, #05060f);
-  border-radius: var(--phone-bezel-radius);
-  padding: var(--phone-bezel-padding);
+.phone {
+  width: var(--phone-width);
+  padding: calc(var(--phone-width) * 0.032);
+  border-radius: calc(var(--phone-width) * 0.155);
+  background: #0c0f24;
+  box-shadow: 0 24px 48px -16px rgb(31 35 72 / 0.55);
 }
 
-.phone-screen {
-  border-radius: var(--phone-screen-radius);
+.screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--phone-width) * 0.125);
 }
 </style>
