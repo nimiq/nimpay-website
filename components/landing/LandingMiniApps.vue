@@ -23,7 +23,7 @@ const localePath = useLocalePath()
         {{ t('landing.miniapps.body') }}
       </p>
     </header>
-    <MiniAppFeaturedStrip :apps="apps" hide-header />
+    <MiniAppFeaturedStrip :apps="apps" />
     <NuxtLink
       :to="localePath('/miniapps')"
       class="self-start inline-flex items-center gap-2 py-2 border-b border-[#1769e0]/35 !text-[var(--chip-blue-text)] font-extrabold no-underline hover:border-[#1769e0] focus-ring"

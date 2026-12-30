@@ -24,6 +24,8 @@ const submission = z.object({
   video: webUrl.nullable(),
   teamName: z.string().nullish(),
   teamMembers: z.array(z.string()),
+  xAccount: z.string().regex(/^\w{1,15}$/).nullish().catch(null),
+  submittedAt: z.iso.datetime().nullish().catch(null),
   award: award.optional(),
 })
 
@@ -38,6 +40,7 @@ const app = z.object({
   logo: z.string(),
   source: webUrl.nullable(),
   developer: z.string().nullable(),
+  featured: z.boolean().optional().catch(false),
   availability: z.enum(['listed', 'reachable', 'unavailable', 'unconfirmed']),
   media: z.object({
     description: z.string().optional(),
@@ -48,9 +51,17 @@ const app = z.object({
   submissions: z.array(submission),
 }).refine(app => app.availability !== 'reachable' || mediaUrl.safeParse(app.url).success)
 
+const collection = z.object({
+  id: z.string(),
+  title: z.string(),
+  description: z.string(),
+  apps: z.array(z.string()),
+})
+
 export const competitionCatalogSchema = z.object({
   version: z.literal(1),
   apps: z.array(app),
+  collections: z.array(collection).catch([]),
 })
 
 export type CompetitionCatalog = z.infer<typeof competitionCatalogSchema>
@@ -73,9 +84,6 @@ export function competitionIndex(apps: CompetitionCatalogApp[]) {
   }
 
   return {
-    apps: apps.filter(app => app.availability === 'reachable').map(({ id, type, category, name, url, logo, description, developer }) => ({
-      id, type, category, name, url, logo, description, developer,
-    })),
     cycles: [...cycles].map(([cycle, entries]) => ({
       cycle,
       entries: entries.sort((a, b) => Number(!!b.award) - Number(!!a.award) || a.name.localeCompare(b.name, 'en')),

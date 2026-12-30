@@ -1,17 +1,72 @@
 <script setup lang="ts">
-import type { CompetitionIndex } from '~/utils/competitionCatalog'
-import { featuredFirst } from '~/composables/useMiniApps'
+import type { CatalogState } from '~/composables/useCatalogRoute'
+import { isSameCatalogView } from '~/composables/useCatalogRoute'
+import { collectionApps, discoverShelves, groupShelves, recentApps, trendingApps } from '~/utils/miniAppCatalog'
+
+definePageMeta({ scrollToTop: (to, from) => !isSameCatalogView(to.query, from.query) })
 
 const { t } = useI18n()
-const localePath = useLocalePath()
-const { data: apps, status } = await useMiniApps()
-const { data: competition } = useFetch<CompetitionIndex>('/api/miniapps/catalog', { server: false, lazy: true })
+const { data } = await useMiniAppCatalog()
+if (!data.value)
+  throw createError({ statusCode: 503, statusMessage: 'Mini app directory unavailable', fatal: true })
 
-const featured = computed(() => apps.value.filter(a => a.featured))
-const sorted = computed(() => featuredFirst([...apps.value, ...(competition.value?.apps ?? [])]))
+const catalog = computed(() => data.value!)
+const { state, refine } = useCatalogRoute()
 
-const { search, type, category, filtered, isFiltering, clear } = useMiniAppFilter(sorted)
-const isPending = computed(() => status.value === 'pending')
+function modelFor<K extends keyof CatalogState>(key: K) {
+  return computed({ get: () => state.value[key], set: value => refine({ [key]: value }) })
+}
+const group = modelFor('tab')
+const category = modelFor('category')
+const type = modelFor('type')
+const sort = modelFor('sort')
+const query = computed({ get: () => state.value.q ?? '', set: q => refine({ q }) })
+
+const discover = computed(() => discoverShelves(catalog.value))
+const shelves = computed(() => state.value.tab && groupShelves(catalog.value, state.value.tab))
+const isRefined = computed(() => !!(state.value.category || state.value.type))
+const isBrowsing = computed(() => !!state.value.tab || isRefined.value || !!state.value.sort)
+const heroPicks = computed(() => isRefined.value ? [] : (shelves.value ?? discover.value).hero)
+const title = computed(() => state.value.tab ? t(`catalog.groups.${state.value.tab}`) : t('catalog.title'))
+
+const list = computed(() => {
+  const { list, collection, tab } = state.value
+  const picked = catalog.value.collections.find(item => item.id === collection)
+  if (picked)
+    return { title: picked.title, subtitle: picked.description, apps: collectionApps(catalog.value, picked.id), defaultSort: 'featured' as const, back: catalogLink({}) }
+  if (list === 'trending') {
+    const title = tab ? t('catalog.trendingIn', { group: t(`catalog.groups.${tab}`) }) : t('catalog.trending')
+    return { title, apps: trendingApps(shelves.value?.apps ?? catalog.value.apps), ranked: true, defaultSort: 'trending' as const, back: catalogLink({ tab }) }
+  }
+  if (list === 'new') {
+    const { thisWeek, apps } = recentApps(catalog.value)
+    return { title: t(thisWeek ? 'catalog.newThisWeek' : 'catalog.recentlyAdded'), apps, filterable: true, defaultSort: 'new' as const, back: catalogLink({}) }
+  }
+  return null
+})
+
+const heroElement = useTemplateRef<HTMLElement>('hero')
+const isHeroGone = useBehindHeader(heroElement, 56)
+const isPinned = computed(() => !heroPicks.value.length || isHeroGone.value)
+
+const page = useTemplateRef<HTMLElement>('page')
+const browse = useTemplateRef('browse')
+watch([() => state.value.category, () => state.value.type, () => state.value.sort], async () => {
+  const section: HTMLElement | undefined = browse.value?.$el
+  const focused = section?.querySelector(':focus')
+  const anchor = focused ?? section
+  if (!anchor)
+    return
+  const { top } = anchor.getBoundingClientRect()
+  await nextTick()
+  if (anchor.isConnected) {
+    window.scrollBy(0, anchor.getBoundingClientRect().top - top)
+    return
+  }
+  window.scrollTo(0, 0)
+  if (focused)
+    page.value?.querySelector<HTMLElement>('[aria-current="page"]')?.focus()
+})
 
 useSeoMeta({
   title: () => `${t('home.title')} · Nimiq Pay`,
@@ -28,105 +83,68 @@ defineOgImage('SiteCard', {
 </script>
 
 <template>
-  <div class="flex flex-col gap-20">
-    <section class="pt-10 sm:pt-16 flex flex-col gap-12">
-      <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-end">
-        <div class="flex flex-col gap-5 max-w-[680px]">
-          <p class="m-0 text-[11px] font-extrabold tracking-[0.16em] uppercase text-[#1769e0]">
-            {{ t('home.eyebrow') }}
-          </p>
-          <h1 class="m-0 text-[48px] sm:text-[66px] font-black leading-[0.96] tracking-[-0.03em] text-balance text-[var(--text-primary)]">
-            {{ t('home.title') }}
-          </h1>
-          <p class="m-0 text-lg sm:text-xl text-secondary leading-[1.5]">
-            {{ t('home.subtitle') }}
-          </p>
-        </div>
-        <div class="text-left lg:text-right">
-          <p class="m-0 text-base font-black text-[var(--text-primary)]">
-            {{ t('home.available', { count: sorted.length }) }}
-          </p>
-          <p class="m-0 text-xs text-tertiary">
-            {{ t('home.updated') }}
-          </p>
-        </div>
+  <div ref="page" class="mx-[calc(50%-50vw)] -my-8 sm:-my-12">
+    <CatalogSearch v-if="state.q !== null" v-model:query="query" v-model:group="group" v-model:category="category" v-model:type="type" :apps="catalog.apps" />
+    <CatalogList v-else-if="list" v-bind="list" v-model:group="group" v-model:sort="sort" />
+    <template v-else>
+      <CatalogBar :title="title" :tab="state.tab" :over-hero="heroPicks.length > 0" :pinned="isPinned" />
+      <div v-if="heroPicks.length" ref="hero" class="clear-of-bars" style="--bar-above: 56px">
+        <CatalogHero :key="state.tab ?? 'discover'" :picks="heroPicks" :show-group="!state.tab" :paused="isPinned" />
       </div>
-    </section>
-
-    <section v-if="isPending" class="flex flex-col gap-6">
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <div class="h-8 w-44 rounded-xl skeleton" />
-          <div class="h-4 w-32 rounded-lg skeleton mt-2" />
-        </div>
-        <div class="hidden sm:flex gap-3">
-          <div class="w-11 h-11 rounded-full skeleton" />
-          <div class="w-11 h-11 rounded-full skeleton" />
-        </div>
+      <div class="sheet clear-of-bars" :class="{ 'over-hero': heroPicks.length }" style="--bar-above: 56px">
+        <CatalogDiscover v-if="!isBrowsing" :shelves="discover" />
+        <template v-else>
+          <template v-if="shelves && !isRefined">
+            <CatalogShelf
+              v-if="shelves.trending.length" :key="`trending/${state.tab}`" rail :title="t('catalog.trendingIn', { group: title })"
+              :action="{ label: t('catalog.seeAll'), to: catalogLink({ list: 'trending', tab: state.tab }) }"
+            >
+              <li v-for="(app, i) in shelves.trending" :key="app.id">
+                <RankCard :app="app" :rank="i + 1" />
+              </li>
+            </CatalogShelf>
+            <CatalogShelf v-if="shelves.playAndEarn.length" rail :title="t('catalog.playEarn')">
+              <li v-for="app in shelves.playAndEarn" :key="app.id">
+                <WideCard :app="app" />
+              </li>
+            </CatalogShelf>
+          </template>
+          <CatalogBrowse
+            ref="browse" :key="state.tab ?? 'all'" v-model:category="category" v-model:type="type" v-model:sort="sort"
+            :apps="shelves?.apps ?? catalog.apps" :group="state.tab"
+          />
+        </template>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="min-h-[360px] rounded-[32px] skeleton" />
-        <div class="grid gap-6">
-          <div class="min-h-[180px] rounded-[32px] skeleton" />
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div class="min-h-[180px] rounded-[28px] skeleton" />
-            <div class="min-h-[180px] rounded-[28px] skeleton" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <MiniAppFeaturedStrip v-else-if="featured.length && !(isFiltering && filtered.length === 0)" :apps="featured" />
-
-    <NuxtLink
-      v-if="competition?.cycles.length"
-      :to="localePath('/miniapps/competition')"
-      class="self-start rounded-full border border-[var(--border-default)] px-5 py-3 text-sm font-bold text-inherit no-underline focus-ring"
-    >
-      {{ t('competition.title') }}
-    </NuxtLink>
-
-    <MiniAppFilter
-      v-model:search="search"
-      v-model:type="type"
-      v-model:category="category"
-      :total="sorted.length"
-      :visible="filtered.length"
-      :is-filtering="isFiltering"
-    />
-
-    <section class="flex flex-col gap-6">
-      <h2 class="m-0 text-[28px] sm:text-[34px] font-black tracking-[-0.02em] text-[var(--text-primary)]">
-        {{ t('home.allApps') }}
-      </h2>
-      <MiniAppGrid :apps="filtered" :query="search" @clear="clear" />
-    </section>
+    </template>
   </div>
 </template>
 
 <style scoped>
-.skeleton {
+.sheet {
   position: relative;
-  overflow: hidden;
-  background: linear-gradient(90deg, rgb(32 35 75 / 0.04), rgb(32 35 75 / 0.08), rgb(32 35 75 / 0.04));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  min-height: 60svh;
+  padding: 16px var(--catalog-gutter) 40px;
+  background: var(--app-bg);
 }
 
-.skeleton::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
-  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+.sheet.over-hero {
+  margin-top: calc(-1 * var(--catalog-sheet-overlap));
+  padding-top: var(--catalog-sheet-overlap);
+  border-radius: var(--catalog-sheet-overlap) var(--catalog-sheet-overlap) 0 0;
 }
 
-@keyframes skeleton-shimmer {
-  to { transform: translateX(100%); }
-}
+@media (min-width: 1024px) {
+  .sheet {
+    gap: 72px;
+    padding-block: 32px 64px;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .skeleton::after {
-    animation: none;
+  .sheet.over-hero {
+    padding-top: 56px;
   }
 }
 </style>

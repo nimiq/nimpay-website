@@ -33,11 +33,12 @@ The catalog is fetched at build time by `server/utils/miniapps.ts`. Build failur
 | Route | Purpose |
 | --- | --- |
 | `/` | 301 redirect to the Nimiq Pay product page |
-| `/miniapps` | Catalog home with featured apps, filters, and search |
+| `/miniapps` | Mini App Catalog: discover, category tabs, collections, and search |
 | `/miniapps/{type}/{slug}` | Mini app detail page |
 | `/miniapps/open/{host}[/path][?qs]` | Deeplink interstitial with app-store fallback |
 | `/{locale}/...` | Localized UI chrome |
 | `/api/miniapps` | Prerendered catalog JSON |
+| `/api/miniapps/catalog[?id=]` | Listed and competition apps with stats, or one app's detail |
 
 ## Local development
 

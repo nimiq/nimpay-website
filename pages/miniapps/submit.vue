@@ -47,7 +47,6 @@ const descriptionLength = computed(() => form.description.trim().length)
 const descriptionOver = computed(() => descriptionLength.value > MAX_DESCRIPTION_LENGTH)
 
 const previewType = computed(() => form.type || null)
-const previewCategory = computed(() => form.category || null)
 
 const canSubmit = computed(() => Boolean(
   form.name.trim()
@@ -372,9 +371,7 @@ const labelClass = 'text-[13px] font-extrabold text-[var(--text-primary)]'
                 :url="form.url"
                 :name="form.name"
                 :type="previewType"
-                :category="previewCategory"
                 :description="form.description"
-                :developer="user?.login ? `@${user.login}` : null"
               />
             </div>
 
@@ -413,9 +410,7 @@ const labelClass = 'text-[13px] font-extrabold text-[var(--text-primary)]'
             :url="form.url"
             :name="form.name"
             :type="previewType"
-            :category="previewCategory"
             :description="form.description"
-            :developer="user?.login ? `@${user.login}` : null"
           />
         </div>
 

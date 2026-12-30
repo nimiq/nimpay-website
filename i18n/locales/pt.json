@@ -161,34 +161,99 @@
     }
   },
   "home": {
-    "eyebrow": "Ecossistema de Mini Apps",
     "title": "Uma loja de apps dentro da tua carteira",
-    "subtitle": "Explora um mundo de jogos, ferramentas e serviços criados pela comunidade. Acede às cadeias Nimiq e EVM diretamente no Nimiq Pay.",
     "metaDescription": "Explora as mini apps do Nimiq Pay: jogos nativos da Nimiq, dapps EVM e mais. Abre qualquer uma diretamente dentro da app Nimiq Pay.",
-    "empty": "Nenhuma mini app corresponde ao teu filtro.",
-    "featured": {
-      "title": "Em destaque",
-      "subtitle": "Apps escolhidas para começar"
-    },
     "stats": {
       "total": "Total",
       "nimiq": "Em Nimiq",
       "evm": "Em EVM"
     },
     "emptyFor": "Sem resultados para “{query}”.",
-    "clearFilters": "Limpar pesquisa e filtros",
-    "allApps": "Todas as mini apps",
-    "available": "{count}+ apps disponíveis",
-    "updated": "Atualizado diariamente",
-    "noResultsTitle": "Nenhuma app encontrada para esta pesquisa",
-    "browseAll": "Explorar todas as apps",
-    "suggestedCategories": "Categorias sugeridas",
+    "clearFilters": "Limpar pesquisa e filtros"
+  },
+  "catalog": {
+    "title": "Catálogo de Mini Apps",
+    "discover": "Descobrir",
+    "groups": {
+      "pay": "Pagar",
+      "save": "Poupar",
+      "earn": "Ganhar",
+      "other": "Outras apps"
+    },
+    "otherTab": "Outras",
+    "picks": "Principais escolhas",
+    "trending": "Tendências",
+    "trendingIn": "Tendências em {group}",
+    "featuredIn": "Em destaque em {group}",
+    "seeAll": "Ver tudo",
+    "seeGroup": "Ver {group}",
+    "money": "Põe o teu dinheiro a render",
+    "moneySub": "Ganha recompensas e poupa com NIM",
+    "playEarn": "Joga e ganha NIM",
+    "collections": "Coleções",
+    "collectionsSub": "Escolhidas pela equipa da Nimiq",
+    "collection": "Coleção",
+    "appCount": "{count} app | {count} apps",
+    "newThisWeek": "Novidades da semana",
+    "recentlyAdded": "Adicionadas recentemente",
+    "browse": "Explorar por categoria",
+    "allApps": "Todas as apps",
+    "allIn": "Todas as apps: {group}",
+    "allOther": "Todas as outras apps",
+    "all": "Todas",
+    "sort": "Ordenar",
+    "filter": "Filtrar",
+    "removeFilter": "Remover filtro: {name}",
+    "sorts": {
+      "featured": "Em destaque",
+      "trending": "Tendências",
+      "opens": "Mais abertas",
+      "new": "Mais recentes",
+      "saves": "Mais adicionadas",
+      "name": "De A a Z"
+    },
+    "search": "Pesquisar",
+    "searchPlaceholder": "Pesquisa ou introduz o URL da app",
+    "cancel": "Cancelar",
+    "clear": "Limpar",
+    "recentSearches": "Pesquisas recentes",
+    "trySearching": "Experimenta pesquisar",
     "suggestions": {
-      "shopping": "Compras",
-      "utility": "Utilitários",
-      "gaming": "Jogos",
-      "finance": "Finanças"
-    }
+      "giftCards": "cartões-oferta",
+      "staking": "staking",
+      "bills": "contas",
+      "swap": "troca"
+    },
+    "popular": "Populares",
+    "types": "Tipos de apps",
+    "topResult": "Melhor resultado",
+    "apps": "Apps",
+    "none": "Nenhuma app encontrada.",
+    "noneIn": "Nenhuma app em {group} para “{query}”",
+    "elsewhere": "{count} app corresponde noutras categorias. | {count} apps correspondem noutras categorias.",
+    "showAll": "Mostrar as {count}",
+    "moreTitle": "Procuras outra coisa?",
+    "moreBody": "Pesquisa ou cola o link de qualquer app web para a abrir no Nimiq Pay.",
+    "open": "Abrir",
+    "play": "Jogar",
+    "openNamed": "Abrir {name}",
+    "playNamed": "Jogar {name}",
+    "aboutNamed": "Sobre {name}",
+    "keeps": "{count} pessoa tem-na nas Minhas Apps | {count} pessoas têm-na nas Minhas Apps",
+    "back": "Voltar",
+    "previous": "Anterior",
+    "next": "Seguinte",
+    "pause": "Pausar apresentação",
+    "resume": "Retomar apresentação",
+    "share": "Partilhar",
+    "linkCopied": "Link copiado",
+    "about": "Sobre",
+    "readMore": "Ler mais",
+    "related": "Também podes gostar",
+    "information": "Informações",
+    "developer": "Programador",
+    "team": "Equipa",
+    "payWith": "Paga com"
   },
   "categories": {
     "Games": "Jogos",
@@ -205,15 +270,8 @@
     "On-chain services": "Serviços on-chain"
   },
   "filter": {
-    "all": "Todas",
-    "nimiq": "Nimiq",
-    "evm": "EVM",
     "searchLabel": "Pesquisar mini apps",
-    "searchPlaceholder": "Pesquisa por nome, categoria, descrição, programador…",
-    "typeLabel": "Filtrar por tipo de cadeia",
-    "categoryLabel": "Filtrar por categoria",
-    "allCategories": "Todas as categorias",
-    "count": "A mostrar {visible} de {total}"
+    "typeLabel": "Filtrar por tipo de cadeia"
   },
   "card": {
     "details": "Detalhes",
@@ -221,19 +279,15 @@
   },
   "detail": {
     "back": "Todas as mini apps",
-    "by": "por {developer}",
     "about": "Sobre",
     "source": "Código-fonte",
     "url": "Website",
-    "related": "Mais mini apps",
     "report": "Reportar esta app",
     "directory": "Diretório",
     "curated": "Selecionada",
-    "aboutNamed": "Sobre {name}",
     "supportedAssets": "Ativos suportados",
     "network": "Rede",
-    "category": "Categoria",
-    "viewAll": "Ver todas as apps"
+    "category": "Categoria"
   },
   "report": {
     "title": "Reportar esta Mini App",
@@ -266,7 +320,6 @@
     "unlisted": "Esta app ainda não está no diretório, por isso a Nimiq não a analisou."
   },
   "cta": {
-    "openInPay": "Abrir no Nimiq Pay",
     "installIOS": "Instalar no iOS",
     "installAndroid": "Instalar no Android",
     "continueInBrowser": "Continuar no navegador",

@@ -2,16 +2,13 @@
 import { getFaviconUrl } from '~~/utils/deeplink'
 
 type LogoStage = 'logo' | 'favicon' | 'placeholder'
-type LogoSize = 'sm' | 'md' | 'lg'
+type LogoSize = 'sm' | 'lg'
 
-const props = withDefaults(defineProps<{ logo: string, url: string, name: string, size?: LogoSize }>(), {
-  size: 'md',
-})
+const props = defineProps<{ logo: string, url: string, name: string, size?: LogoSize }>()
 
 const SIZE_CLASSES: Record<LogoSize, string> = {
-  sm: 'w-14 h-14 rounded-[14px]',
-  md: 'w-16 h-16 rounded-[14px]',
-  lg: 'w-20 h-20 rounded-3xl sm:w-28 sm:h-28',
+  sm: 'w-14 h-14 rounded-[14px] bg-[var(--surface-2)]',
+  lg: 'w-20 h-20 rounded-3xl bg-[var(--surface-2)] sm:w-28 sm:h-28',
 }
 
 const initialStage = (): LogoStage => props.logo ? 'logo' : 'favicon'
@@ -39,9 +36,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="grid place-items-center bg-[var(--surface-2)] overflow-hidden flex-shrink-0" :class="SIZE_CLASSES[size]">
+  <div class="grid place-items-center overflow-hidden flex-shrink-0" :class="size && SIZE_CLASSES[size]">
     <img v-if="src" ref="img" :src="src" :alt="`${name} logo`" class="w-full h-full object-contain" loading="lazy" @error="onError">
-    <div v-else class="font-bold text-[var(--text-muted)]" :class="size === 'lg' ? 'text-[44px]' : 'text-[28px]'" aria-hidden="true">
+    <div v-else class="font-bold" :class="[size ? 'text-[var(--text-muted)]' : 'text-[var(--catalog-navy)]', size === 'lg' ? 'text-[44px]' : 'text-[28px]']" aria-hidden="true">
       {{ name.slice(0, 1) }}
     </div>
   </div>

@@ -41,9 +41,18 @@ useSeoMeta({ ogSiteName: 'Nimiq Pay', ogType: 'website', twitterCard: 'summary_l
   --chip-blue-text: light-dark(#1769e0, #8ec2ff);
   --heading-contrast: light-dark(var(--brand-navy), #f4f4f8);
   --card-hover-bg: light-dark(#ffffff, rgb(255 255 255 / 0.08));
-  /* Neo-brutal offset edge for the detail CTA card: navy reads on the light bg,
-     but blends into the dark navy bg — give dark a lifted periwinkle partner. */
-  --cta-edge: light-dark(var(--brand-navy), #454bb0);
+  --catalog-navy: #1f2348;
+  --catalog-sky: light-dark(#03659f, #62bdf5);
+  --catalog-sky-fill: #0478bb;
+  --catalog-sky-gradient: radial-gradient(100% 100% at 100% 100%, #265dd7, #0478bb);
+  --catalog-heart: #ff6b3d;
+  --catalog-text-scrim: linear-gradient(180deg, rgb(31 35 72 / 0) 30px, rgb(31 35 72 / 0.82) 112px, #1f2348 170px);
+  --catalog-art-shadow: 0 1.5px 3px rgb(31 35 72 / 0.05), 0 6px 18px rgb(31 35 72 / 0.08);
+  --catalog-card-shadow: 0 1.5px 3px rgb(31 35 72 / 0.05), 0 4px 16px rgb(31 35 72 / 0.07);
+  --catalog-row-shadow: 0 3px 14px rgb(31 35 72 / 0.08);
+  --catalog-sheet-overlap: 28px;
+  --catalog-gutter: max(20px, calc((100vw - 1216px) / 2));
+  --site-header-height: 77px;
   --app-bg: light-dark(#f6f7f9, #11142d);
   --app-fg: light-dark(var(--brand-ink), #f4f4f8);
   --header-bg: light-dark(rgb(255 255 255 / 0.88), rgb(17 20 45 / 0.88));
@@ -72,6 +81,9 @@ useSeoMeta({ ogSiteName: 'Nimiq Pay', ogType: 'website', twitterCard: 'summary_l
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
+@media (min-width: 640px) {
+  :root { --catalog-gutter: max(32px, calc((100vw - 1216px) / 2)); }
+}
 html, body, #__nuxt {
   min-height: 100%;
   background: var(--app-bg);
@@ -84,23 +96,18 @@ html, body, #__nuxt {
 html, body {
   overflow-x: clip;
 }
+.clear-of-bars :is(a, button, input, select) {
+  scroll-margin-block: calc(var(--site-header-height) + var(--bar-above, 0px) + 8px) calc(var(--bar-below, 0px) + 8px);
+}
 
 /* Shared-element morph for mini app logo + name (see useMiniAppViewTransition) */
 ::view-transition-old(miniapp-logo),
 ::view-transition-new(miniapp-logo) {
   animation-duration: 0.28s;
 }
-::view-transition-old(miniapp-badge),
-::view-transition-new(miniapp-badge) {
-  animation-duration: 0.28s;
-}
 /* keep text snapshots crisp while morphing between very different sizes */
 ::view-transition-old(miniapp-name),
-::view-transition-new(miniapp-name),
-::view-transition-old(miniapp-description),
-::view-transition-new(miniapp-description),
-::view-transition-old(miniapp-developer),
-::view-transition-new(miniapp-developer) {
+::view-transition-new(miniapp-name) {
   animation-duration: 0.28s;
   height: 100%;
   object-fit: contain;

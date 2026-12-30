@@ -46,6 +46,7 @@ export default defineNuxtConfig({
     submitRepoName: 'awesome',
     submitRepoBranch: 'main',
     miniAppCatalogUrl: 'https://raw.githubusercontent.com/nimiq/awesome/main/src/data/dist/nimiq-mini-app-catalog.json',
+    miniAppStatsUrl: 'https://stats.nimpay.app/v1/mini-apps/stats.json',
   },
   eslint: {
     config: {

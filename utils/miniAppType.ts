@@ -1,5 +1,4 @@
 import type { MiniAppType } from '~~/server/utils/miniapps'
-import type { TypeFilter } from '~/composables/useMiniAppFilter'
 
 interface TypeTheme {
   label: string
@@ -23,8 +22,6 @@ const TYPE_THEME: Record<MiniAppType, TypeTheme> = {
   },
 }
 
-const ALL_FILTER_GRADIENT = 'var(--colors-green-gradient)'
-
 export function themeForType(type: MiniAppType): TypeTheme {
   return TYPE_THEME[type]
 }
@@ -33,9 +30,6 @@ export function backgroundForType(type: MiniAppType): string {
   return TYPE_THEME[type].gradient
 }
 
-export function backgroundForFilter(type: TypeFilter): string {
-  return type === 'all' ? ALL_FILTER_GRADIENT : TYPE_THEME[type].gradient
-}
 export function labelForType(type: MiniAppType): string {
   return TYPE_THEME[type].label
 }

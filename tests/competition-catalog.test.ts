@@ -34,9 +34,8 @@ const apps = availability.map((status, index) => ({
   }],
 }))
 
-test('adds only reachable competition apps to discovery and retains unavailable winners in the archive', () => {
+test('retains unavailable winners in the archive', () => {
   const index = competitionIndex(apps)
-  assert.deepEqual(index.apps.map(app => app.id), ['competition/cycle2/builder1'])
   assert.deepEqual(index.cycles[0]?.entries.map(entry => entry.name), ['App 2', 'App 0', 'App 1', 'App 3'])
   assert.equal(index.cycles[0]?.entries[0]?.award?.title, 'Winner')
 })

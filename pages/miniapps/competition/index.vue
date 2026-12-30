@@ -4,7 +4,7 @@ import type { CompetitionIndex } from '~/utils/competitionCatalog'
 const { t } = useI18n()
 const route = useRoute()
 const localePath = useLocalePath()
-const { data } = await useFetch<CompetitionIndex>('/api/miniapps/catalog')
+const { data } = await useFetch<CompetitionIndex>('/api/miniapps/competition')
 const cycles = computed(() => data.value?.cycles ?? [])
 const cycle = computed(() => cycles.value.find(item => item.cycle === route.query.cycle) ?? cycles.value[0])
 const winners = computed(() => cycle.value?.entries.filter(entry => entry.award) ?? [])

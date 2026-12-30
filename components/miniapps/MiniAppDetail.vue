@@ -1,154 +1,184 @@
 <script setup lang="ts">
-import type { MiniApp } from '~~/server/utils/miniapps'
-import { motion } from 'motion-v'
-import { buildOpenPath, hostOf } from '~~/utils/deeplink'
+import type { MiniAppListing } from '~/utils/miniAppCatalog'
 import { labelForType } from '~/utils/miniAppType'
 
-const props = defineProps<{ app: MiniApp }>()
+const props = defineProps<{ listing: MiniAppListing }>()
+
+const LONG_TEXT = 140
+
 const { t } = useI18n()
 const localePath = useLocalePath()
-const { data: apps } = useNuxtData<MiniApp[]>('miniapps')
-const { select, vtStyle, vtDetailStyle } = useMiniAppViewTransition()
 
-const deeplinkPath = computed(() => buildOpenPath(props.app.url))
-const typeLabel = computed(() => labelForType(props.app.type))
-const websiteHost = computed(() => hostOf(props.app.url) ?? props.app.url)
-const sourceLabel = computed(() => props.app.source?.replace(/^https?:\/\//, '') ?? null)
+const app = computed(() => props.listing.app)
+const group = computed(() => t(`catalog.groups.${app.value.group}`))
+const facts = computed(() => app.value.type && [
+  { label: t('detail.category'), value: group.value },
+  { label: t('catalog.payWith'), value: app.value.type === 'nimiq' ? 'NIM' : 'USDT' },
+  { label: t('detail.network'), value: labelForType(app.value.type) },
+])
 
-const related = computed(() => (apps.value ?? [])
-  .filter(a => a.category === props.app.category && a.slug !== props.app.slug)
-  .slice(0, 3))
+const expanded = shallowRef(false)
+const isLong = computed(() => props.listing.about.length > LONG_TEXT)
+
+const hero = useTemplateRef<HTMLElement>('hero')
+const isHeroGone = useBehindHeader(hero, 83)
+const showBar = computed(() => props.listing.isLaunchable && isHeroGone.value)
 </script>
 
 <template>
-  <article class="flex flex-col gap-16 max-w-[1280px] mx-auto pb-32 md:pb-0">
-    <nav class="flex items-center gap-2 text-sm font-bold text-tertiary">
-      <NuxtLink :to="localePath('/miniapps')" class="text-tertiary no-underline hover:text-[var(--text-primary)] focus-ring rounded">
-        {{ t('detail.directory') }}
-      </NuxtLink>
-      <span aria-hidden="true">/</span>
-      <span>{{ typeLabel }}</span>
-      <span aria-hidden="true">/</span>
-      <span class="text-[var(--text-primary)]">{{ app.name }}</span>
-    </nav>
-
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_440px] gap-12 lg:gap-20 items-start">
-      <div class="flex flex-col gap-10 min-w-0">
-        <header class="flex flex-row gap-5 sm:gap-8 items-center">
-          <div class="flex flex-col items-center gap-3">
-            <MiniAppLogo :logo="app.logo" :url="app.url" :name="app.name" size="lg" :style="vtDetailStyle(app, 'logo')" />
-            <MiniAppTypeBadge :type="app.type" class="!self-center sm:hidden" />
-            <MiniAppCategoryBadge :category="app.category" class="sm:hidden" />
+  <article class="clear-of-bars mx-[calc(50%-50vw)] -my-8 sm:-my-12">
+    <div ref="hero">
+      <DetailHero :app="app" :is-launchable="listing.isLaunchable" />
+    </div>
+    <div class="sheet" style="--bar-below: 72px">
+      <div class="main">
+        <dl v-if="facts" class="facts">
+          <div v-for="fact in facts" :key="fact.label" class="min-w-0 flex-1 px-2 text-center">
+            <dt class="text-[11px] font-bold uppercase tracking-[0.08em] text-tertiary">
+              {{ fact.label }}
+            </dt>
+            <dd class="m-0 mt-0.5 font-bold text-[var(--heading-contrast)]">
+              {{ fact.value }}
+            </dd>
           </div>
-          <div class="flex flex-col gap-4 min-w-0 pt-1">
-            <div class="hidden sm:flex flex-wrap gap-3 items-center">
-              <MiniAppTypeBadge :type="app.type" :style="vtDetailStyle(app, 'badge')" />
-              <MiniAppCategoryBadge :category="app.category" />
-            </div>
-            <h1 class="m-0 text-[48px] sm:text-[64px] font-black leading-[0.95] tracking-[-0.03em] text-[var(--heading-contrast)]" :style="vtDetailStyle(app, 'name')">
-              {{ app.name }}
-            </h1>
-            <p v-if="app.developer" class="m-0 text-base font-bold text-secondary" :style="vtDetailStyle(app, 'developer')">
-              {{ t('detail.by', { developer: app.developer }) }}
-            </p>
-          </div>
-        </header>
-
-        <section class="flex flex-col gap-5">
-          <h2 class="m-0 text-[26px] sm:text-[30px] font-black tracking-[-0.02em] text-[var(--heading-contrast)]">
-            {{ t('detail.aboutNamed', { name: app.name }) }}
+        </dl>
+        <MiniAppScreenshotGallery v-if="listing.screenshots.length" :name="app.name" :screenshots="listing.screenshots" />
+        <section>
+          <h2 class="m-0 mb-2 text-xl font-extrabold tracking-[-0.01em] text-[var(--heading-contrast)] lg:mb-4 lg:text-[28px]">
+            {{ t('catalog.about') }}
           </h2>
-          <p class="m-0 text-lg leading-[1.65] text-secondary max-w-[72ch]" :style="vtDetailStyle(app, 'description')">
-            {{ app.description }}
+          <p class="m-0 max-w-[68ch] whitespace-pre-line text-[15px] leading-relaxed text-secondary lg:text-lg" :class="{ 'line-clamp-3 lg:line-clamp-none': isLong && !expanded }">
+            {{ listing.about }}
           </p>
+          <button
+            v-if="isLong && !expanded" type="button"
+            class="mt-1 cursor-pointer rounded border-none bg-transparent p-0 py-1 text-[15px] font-bold text-[var(--catalog-sky)] hover:underline focus-ring lg:hidden"
+            @click="expanded = true"
+          >
+            {{ t('catalog.readMore') }}
+          </button>
         </section>
-
-        <MiniAppMetaPanel :app="app" class="lg:hidden" />
+        <CatalogShelf
+          v-if="listing.related.length" rail :title="t('catalog.related')"
+          :action="{ label: t('catalog.seeAll'), to: { path: localePath('/miniapps'), ...catalogLink({ tab: app.group }) } }"
+        >
+          <li v-for="item in listing.related" :key="item.id">
+            <RelatedCard :app="item" />
+          </li>
+        </CatalogShelf>
       </div>
-
-      <aside class="hidden lg:flex flex-col gap-8 self-start lg:sticky lg:top-28">
-        <section class="rounded-[32px] bg-[var(--surface-1)] border-2 border-[var(--cta-edge)] p-8 shadow-[14px_14px_0_var(--cta-edge)]">
-          <OpenInPayCTA :deeplink="deeplinkPath" :fallback-url="app.url" :type="app.type" />
-          <dl class="mt-8 pt-6 border-t border-[var(--border-subtle)] m-0 flex flex-col gap-3">
-            <div class="flex items-center justify-between gap-4">
-              <dt class="text-sm text-secondary">
-                {{ t('detail.network') }}
-              </dt>
-              <dd class="m-0 font-black">
-                {{ typeLabel }}
-              </dd>
-            </div>
-            <div class="flex items-center justify-between gap-4">
-              <dt class="text-sm text-secondary">
-                {{ t('detail.category') }}
-              </dt>
-              <dd class="m-0">
-                <MiniAppCategoryBadge :category="app.category" />
-              </dd>
-            </div>
-            <div class="flex items-center justify-between gap-4 min-w-0">
-              <dt class="text-sm text-secondary shrink-0">
-                {{ t('detail.url') }}
-              </dt>
-              <dd class="m-0 min-w-0">
-                <a :href="app.url" target="_blank" rel="noopener" class="block font-mono text-[13px] font-bold truncate text-inherit no-underline hover:underline focus-ring rounded">{{ websiteHost }}</a>
-              </dd>
-            </div>
-            <div v-if="app.source" class="flex items-center justify-between gap-4 min-w-0">
-              <dt class="text-sm text-secondary shrink-0">
-                {{ t('detail.source') }}
-              </dt>
-              <dd class="m-0 min-w-0">
-                <a :href="app.source" target="_blank" rel="noopener" class="block font-mono text-[13px] font-bold truncate text-inherit no-underline hover:underline focus-ring rounded">{{ sourceLabel }}</a>
-              </dd>
-            </div>
-          </dl>
-        </section>
-        <MiniAppMetaPanel :app="app" report-only />
+      <aside class="flex flex-col gap-6">
+        <DetailInformation :listing="listing" />
+        <StoreButtons v-if="listing.isLaunchable" class="hidden lg:grid" />
+        <NuxtLink
+          v-if="listing.isListed" :to="localePath(`/miniapps/${app.id}/report`)"
+          class="self-start rounded text-sm font-bold !text-[var(--text-tertiary)] no-underline hover:underline focus-ring"
+        >
+          {{ t('detail.report') }}
+        </NuxtLink>
       </aside>
     </div>
-
-    <section v-if="related.length" class="flex flex-col gap-6">
-      <div class="flex items-end justify-between gap-4">
-        <h2 class="m-0 text-[34px] sm:text-[40px] font-black tracking-[-0.025em] text-[var(--heading-contrast)]">
-          {{ t('detail.related') }}
-        </h2>
-        <NuxtLink :to="localePath('/miniapps')" class="group inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-black text-[light-dark(#9a6400,#ffd66e)] no-underline hover:underline focus-ring rounded">
-          {{ t('detail.viewAll') }}
-          <ArrowIcon class="transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
-        </NuxtLink>
-      </div>
-      <ul class="list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <li v-for="r in related" :key="`${r.type}/${r.slug}`" class="h-full">
-          <motion.div
-            class="h-full rounded-[28px]"
-            tabindex="-1"
-            :while-hover="{ y: -2 }"
-            :while-press="{ scale: 0.99 }"
-            :transition="{ type: 'spring', stiffness: 340, damping: 24 }"
-          >
-            <NuxtLink
-              :to="localePath(`/miniapps/${r.type}/${r.slug}`)"
-              class="group flex flex-col gap-6 p-6 h-full min-h-[170px] rounded-[28px] bg-[var(--surface-1)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] text-inherit no-underline transition-[background,border-color] duration-150 hover:bg-[var(--card-hover-bg)] hover:border-[var(--border-default)] focus-ring"
-              @pointerdown="select(r, 'related')"
-              @click="select(r, 'related')"
-            >
-              <MiniAppLogo :logo="r.logo" :url="r.url" :name="r.name" size="sm" :style="vtStyle(r, 'related', 'logo')" />
-              <div class="flex-1 min-w-0 flex flex-col gap-2">
-                <span class="text-lg font-black leading-tight truncate text-[var(--text-primary)]" :style="vtStyle(r, 'related', 'name')">{{ r.name }}</span>
-                <span class="text-sm text-secondary line-clamp-2">{{ r.description }}</span>
-              </div>
-            </NuxtLink>
-          </motion.div>
-        </li>
-      </ul>
-    </section>
-
-    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-5 pt-8 pb-[max(1rem,env(safe-area-inset-bottom))] pointer-events-none">
-      <div class="absolute inset-0 bg-gradient-to-t from-[var(--app-bg)] via-[var(--app-bg)] to-transparent" aria-hidden="true" />
-      <div class="relative pointer-events-auto">
-        <OpenInPayCTA :deeplink="deeplinkPath" :fallback-url="app.url" :type="app.type" compact />
-      </div>
+    <div class="bar-anchor">
+      <Transition name="bar">
+        <div v-if="showBar" class="bar">
+          <MiniAppLogo :logo="app.logo" :url="app.url" :name="app.name" class="h-10 w-10 rounded-[10px] bg-white" />
+          <div class="min-w-0 flex-1">
+            <strong class="block truncate font-bold text-[var(--heading-contrast)]">{{ app.name }}</strong>
+            <span class="block truncate text-[13px] text-tertiary">{{ group }}</span>
+          </div>
+          <OpenAppLink :app="app" variant="bar" />
+        </div>
+      </Transition>
     </div>
   </article>
 </template>
+
+<style scoped>
+.sheet {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: calc(-1 * var(--catalog-sheet-overlap));
+  padding: 24px var(--catalog-gutter) 120px;
+  border-radius: var(--catalog-sheet-overlap) var(--catalog-sheet-overlap) 0 0;
+  background: var(--app-bg);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+.facts {
+  display: flex;
+  margin: 0;
+  padding: 14px 6px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  box-shadow: var(--catalog-card-shadow);
+}
+
+.facts > * + * {
+  border-left: 1px solid var(--border-subtle);
+}
+
+.bar-anchor {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  height: 0;
+}
+
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px var(--catalog-gutter) max(14px, env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+  background: light-dark(#ffffff, #1d2142);
+  box-shadow: 0 -6px 24px rgb(31 35 72 / 0.14);
+}
+
+.bar-enter-active,
+.bar-leave-active {
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.bar-enter-from,
+.bar-leave-to {
+  transform: translateY(110%);
+}
+
+@media (min-width: 1024px) {
+  .sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 88px;
+    align-items: start;
+    padding-top: 56px;
+  }
+
+  .main {
+    --catalog-gutter: 4px;
+
+    gap: 64px;
+  }
+
+  .facts {
+    padding: 20px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-enter-active,
+  .bar-leave-active {
+    transition: none;
+  }
+}
+</style>
